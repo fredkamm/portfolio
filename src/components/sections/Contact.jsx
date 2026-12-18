@@ -1,15 +1,10 @@
 import { useState } from "react"
-import { Check, Copy, Download, LoaderCircle, MapPin } from "lucide-react"
+import { Check, Copy, Download, LoaderCircle, Mail, MapPin, Send } from "lucide-react"
 import { contact, profile } from "../../data/portfolioData"
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
 
 const empty = { name: "", email: "", subject: "", message: "" }
-const fields = [
-  ["name", "Name", "text"],
-  ["email", "Email", "email"],
-  ["subject", "Subject", "text"],
-]
 
 function validate(values) {
   const errors = {}
@@ -21,7 +16,14 @@ function validate(values) {
 }
 
 const inputClass =
-  "mt-1 w-full rounded-md border border-white/10 bg-ink px-3 py-2 font-sans text-sm text-slate-100 outline-none placeholder:text-slate-600 focus:border-sky-400/60"
+  "mt-1.5 w-full rounded-lg border border-blue-300/15 bg-[#081226] px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-sky-400/50"
+
+const cards = [
+  { label: "Location", value: "Bucks County, PA", icon: MapPin },
+  { label: "GitHub", value: "fredkamm", href: profile.github, icon: GithubIcon },
+  { label: "LinkedIn", value: "Fred Kamm", href: profile.linkedin, icon: LinkedinIcon },
+  { label: "Résumé", value: "Download PDF", href: profile.resume, download: true, icon: Download },
+]
 
 export default function Contact() {
   const [values, setValues] = useState(empty)
@@ -88,148 +90,198 @@ export default function Contact() {
     }
   }
 
-  const cards = [
-    { label: "Location", value: profile.location, icon: <MapPin className="h-3.5 w-3.5" /> },
-    {
-      label: "GitHub",
-      value: profile.githubLabel,
-      href: profile.github,
-      icon: <GithubIcon className="h-3.5 w-3.5" />,
-    },
-    {
-      label: "LinkedIn",
-      value: profile.linkedinLabel,
-      href: profile.linkedin,
-      icon: <LinkedinIcon className="h-3.5 w-3.5" />,
-    },
-    {
-      label: "Résumé",
-      value: "Download PDF",
-      href: profile.resume,
-      download: true,
-      icon: <Download className="h-3.5 w-3.5" />,
-    },
-  ]
-
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <header className="mx-auto mb-6 max-w-2xl text-center">
-        <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{contact.heading}</h2>
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-panel py-1 pl-3 pr-1">
-          <a href={`mailto:${profile.email}`} className="font-mono text-sm text-sky-300">
+    <section id="contact" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
+      <header className="mx-auto max-w-[780px] text-center">
+        <p className="font-mono text-xs tracking-wide text-sky-400">— Contact —</p>
+        <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          Have an idea?
+          <span className="mt-1 block text-sky-400">Let’s talk about it.</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-md text-sm text-[#8fa6cc]">
+          Send a message below or email me directly. I&apos;ll get back to you.
+        </p>
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-blue-300/15 bg-[#081226] py-1.5 pl-3 pr-1.5">
+          <Mail className="h-4 w-4 text-sky-400" aria-hidden="true" />
+          <a href={`mailto:${profile.email}`} className="font-mono text-sm text-slate-200">
             {profile.email}
           </a>
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-slate-300 transition hover:bg-white/5 hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-blue-500 px-3 py-1 text-xs font-medium text-white transition hover:bg-blue-400"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? "Copied!" : "Copy"}
           </button>
         </div>
       </header>
 
-      <EditorWindow file="contact.tsx" secondary="fred.ts" badge="ready" bodyClassName="p-4 sm:p-6">
-        <form onSubmit={onSubmit} onKeyDown={onKeyDown} noValidate className="grid grid-cols-[auto_1fr] gap-x-4">
-          <span className="pt-1 font-mono text-xs text-slate-600">01</span>
-          <p className="pt-1 font-mono text-xs text-slate-500">
-            <span className="text-sky-300">const</span> message = {"{"}
-          </p>
+      <div className="mx-auto mt-8 max-w-[780px]">
+        <EditorWindow
+          data-contact-window
+          variant="contact"
+          file="contact.tsx"
+          secondary="fred.ts"
+          status="ready"
+          footer={
+            <>
+              <span>
+                <span className="mr-1.5 text-sky-400">&lt;/&gt;</span>
+                contact.tsx
+              </span>
+              <span>UTF-8 · TypeScript React</span>
+            </>
+          }
+        >
+          <form onSubmit={onSubmit} onKeyDown={onKeyDown} noValidate className="grid grid-cols-[54px_1fr] py-6">
+            <span className="pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">01</span>
+            <p className="pr-5 font-mono text-[13px] italic leading-5 text-[#5b74a0] md:pr-6">
+              // Fill in the form and hit send
+            </p>
 
-          {fields.map(([key, label, type], index) => (
-            <div key={key} className="contents">
-              <span className="pt-3 font-mono text-xs text-slate-600">{String(index + 2).padStart(2, "0")}</span>
-              <label className="block pt-2">
-                <span className="font-mono text-xs text-blue-300">{key}</span>
+            <span className="mt-4 pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">02</span>
+            <p className="mt-4 pr-5 font-mono text-[13.5px] leading-5 md:pr-6">
+              <span className="text-[#c084fc]">const</span> <span className="text-[#7dd3fc]">message</span>{" "}
+              <span className="text-[#93a9cf]">= {"{"}</span>
+            </p>
+
+            <span className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">03</span>
+            <div className="mt-4 grid gap-4 pr-5 sm:grid-cols-2 md:pr-6">
+              <label>
+                <span className="font-mono text-xs text-[#c084fc]">name:</span>
                 <input
                   className={inputClass}
-                  type={type}
-                  name={key}
-                  autoComplete={key === "subject" ? "off" : key}
-                  placeholder={label}
-                  value={values[key]}
-                  aria-invalid={Boolean(errors[key])}
-                  onChange={(event) => update(key, event.target.value)}
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  value={values.name}
+                  aria-invalid={Boolean(errors.name)}
+                  onChange={(event) => update("name", event.target.value)}
                 />
-                {errors[key] ? <span className="mt-1 block text-xs text-rose-300">{errors[key]}</span> : null}
+                {errors.name ? <span className="mt-1 block text-xs text-rose-300">{errors.name}</span> : null}
+              </label>
+              <label>
+                <span className="font-mono text-xs text-[#c084fc]">email:</span>
+                <input
+                  className={inputClass}
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="Your email"
+                  value={values.email}
+                  aria-invalid={Boolean(errors.email)}
+                  onChange={(event) => update("email", event.target.value)}
+                />
+                {errors.email ? <span className="mt-1 block text-xs text-rose-300">{errors.email}</span> : null}
               </label>
             </div>
-          ))}
 
-          <span className="pt-3 font-mono text-xs text-slate-600">05</span>
-          <label className="block pt-2">
-            <span className="font-mono text-xs text-blue-300">message</span>
-            <textarea
-              className={`${inputClass} min-h-32 resize-y`}
-              name="message"
-              placeholder="What are you building?"
-              value={values.message}
-              aria-invalid={Boolean(errors.message)}
-              onChange={(event) => update("message", event.target.value)}
-            />
-            {errors.message ? <span className="mt-1 block text-xs text-rose-300">{errors.message}</span> : null}
-          </label>
+            <span className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">04</span>
+            <label className="mt-4 block pr-5 md:pr-6">
+              <span className="font-mono text-xs text-[#c084fc]">subject:</span>
+              <input
+                className={inputClass}
+                type="text"
+                name="subject"
+                autoComplete="off"
+                placeholder="Subject"
+                value={values.subject}
+                aria-invalid={Boolean(errors.subject)}
+                onChange={(event) => update("subject", event.target.value)}
+              />
+              {errors.subject ? <span className="mt-1 block text-xs text-rose-300">{errors.subject}</span> : null}
+            </label>
 
-          <span className="pt-3 font-mono text-xs text-slate-600">06</span>
-          <p className="pt-3 font-mono text-xs text-slate-500">{"}"};</p>
+            <span className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">05</span>
+            <label className="mt-4 block pr-5 md:pr-6">
+              <span className="font-mono text-xs text-[#c084fc]">message:</span>
+              <textarea
+                className={`${inputClass} min-h-32 resize-y`}
+                name="message"
+                placeholder="Your message"
+                value={values.message}
+                aria-invalid={Boolean(errors.message)}
+                onChange={(event) => update("message", event.target.value)}
+              />
+              {errors.message ? <span className="mt-1 block text-xs text-rose-300">{errors.message}</span> : null}
+            </label>
 
-          <span className="pt-3 font-mono text-xs text-slate-600">07</span>
-          <div className="pt-3">
-            {banner ? (
-              <p
-                role="status"
-                className={`mb-3 rounded-md border px-3 py-2 text-sm ${
-                  status === "success"
-                    ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-                    : "border-rose-400/30 bg-rose-400/10 text-rose-200"
-                }`}
-              >
-                {banner}
-              </p>
-            ) : null}
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="inline-flex items-center gap-2 rounded-md bg-blue-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-400 disabled:cursor-wait disabled:opacity-70"
-            >
-              {status === "loading" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
-              {status === "loading" ? "Sending..." : "Send message"}
-            </button>
-            <p className="mt-2 font-mono text-[11px] text-slate-500">Cmd/Ctrl + Enter</p>
-          </div>
-        </form>
-      </EditorWindow>
+            <span className="mt-4 pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">06</span>
+            <p className="mt-4 pr-5 font-mono text-[13.5px] leading-5 text-[#93a9cf] md:pr-6">{"};"}</p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((card) => {
-          const body = (
-            <>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-slate-500">
-                <span className="text-sky-400">{card.icon}</span>
-                {card.label}
-              </span>
-              <span className="mt-1 block truncate text-sm text-slate-200">{card.value}</span>
-            </>
-          )
-          const className = "block rounded-lg border border-white/10 bg-panel px-3 py-3 transition hover:border-sky-400/40"
-          return card.href ? (
-            <a
-              key={card.label}
-              href={card.href}
-              download={card.download || undefined}
-              target={card.download ? undefined : "_blank"}
-              rel={card.download ? undefined : "noreferrer"}
-              className={className}
-            >
-              {body}
-            </a>
-          ) : (
-            <div key={card.label} className={className}>
-              {body}
+            <span className="mt-5 pr-3 text-right font-mono text-xs text-[#6f86ad]">07</span>
+            <div className="mt-5 pr-5 md:pr-6">
+              {banner ? (
+                <p
+                  role="status"
+                  className={`mb-3 rounded-md border px-3 py-2 text-sm ${
+                    status === "success"
+                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
+                      : "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                  }`}
+                >
+                  {banner}
+                </p>
+              ) : null}
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-br from-blue-600 to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_-4px_rgba(14,165,233,0.45)] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+                >
+                  {status === "loading" ? (
+                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  {status === "loading" ? "Sending..." : "Send message"}
+                </button>
+                <p className="font-mono text-[11px] text-[#6f86ad]">⌘ + Enter to send</p>
+              </div>
             </div>
-          )
-        })}
+          </form>
+        </EditorWindow>
+
+        <div data-contact-cards className="mt-5 grid grid-cols-2 gap-3.5 md:grid-cols-4">
+          {cards.map((card, index) => {
+            const Icon = card.icon
+            const body = (
+              <>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-blue-300/20 bg-blue-500/15 text-sky-300">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#5b74a0]">
+                    {card.label}
+                  </span>
+                  <span className="mt-0.5 block truncate text-sm text-slate-200">{card.value}</span>
+                </span>
+              </>
+            )
+            const className =
+              "flex items-center gap-3 rounded-xl border border-blue-300/15 bg-[#081226]/90 p-3.5 transition hover:border-sky-400/40"
+            return card.href ? (
+              <a
+                key={card.label}
+                data-contact-card
+                style={{ "--i": index }}
+                href={card.href}
+                download={card.download || undefined}
+                target={card.download ? undefined : "_blank"}
+                rel={card.download ? undefined : "noreferrer"}
+                className={className}
+              >
+                {body}
+              </a>
+            ) : (
+              <div key={card.label} data-contact-card style={{ "--i": index }} className={className}>
+                {body}
+              </div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

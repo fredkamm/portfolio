@@ -1,91 +1,136 @@
-import { Boxes, Cloud, Code, Database, Gamepad2, Wrench } from "lucide-react"
+import { useState } from "react"
 import { skills } from "../../data/portfolioData"
 import EditorWindow from "../ui/EditorWindow"
 
-const icons = {
-  code: Code,
-  boxes: Boxes,
-  game: Gamepad2,
-  cloud: Cloud,
-  database: Database,
-  wrench: Wrench,
+function selectSkill(file) {
+  document.querySelectorAll("[data-skill-file], [data-skill-card]").forEach((node) => {
+    const match = node.dataset.skillFile === file || node.dataset.skillCard === file
+    node.dataset.active = match ? "true" : "false"
+  })
+}
+
+function SkillLogo({ skill }) {
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <figure className="flex flex-col items-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-300/15 bg-[#0a162d] p-2.5">
+        {failed ? (
+          <span className="text-center font-mono text-[9px] leading-tight text-sky-200">{skill.name}</span>
+        ) : (
+          <img
+            src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${skill.icon}.svg`}
+            alt=""
+            className={`h-full w-full object-contain ${skill.light ? "brightness-0 invert" : ""}`}
+            onError={() => setFailed(true)}
+          />
+        )}
+      </span>
+      <figcaption className="mt-1.5 text-center text-xs text-[#9fb6dc]">{skill.name}</figcaption>
+    </figure>
+  )
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <header className="mb-6">
-        <p className="font-mono text-xs text-sky-400">// skills.json</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Skills & technologies
-        </h2>
+    <section id="skills" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
+      <header className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="font-mono text-xs">
+            <span className="italic text-[#5b74a0]">// </span>
+            <span className="text-[#c084fc]">skills.json</span>
+          </p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Skills & <span className="text-sky-400">technologies</span>
+          </h2>
+        </div>
+        <p className="text-sm text-[#8fa6cc]">The languages, frameworks, and tools I build with.</p>
       </header>
       <EditorWindow
+        data-skills-window
+        variant="skills"
         file="skills.json"
         secondary="package.json"
-        badge="JSON"
-        status={<span data-skills-status>$ npm install ./skills — 0/6 packages</span>}
+        status="JSON"
+        footer={
+          <>
+            <span>
+              <span className="mr-1.5 text-sky-400">{"{}"}</span>
+              skills.json
+            </span>
+            <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+              <span data-skills-status>$ npm install ./skills — 0/6 packages</span>
+              <span>UTF-8 · JSON</span>
+            </span>
+          </>
+        }
       >
-        <div className="flex min-h-[420px]">
-          <aside className="hidden w-52 shrink-0 border-r border-white/10 bg-chrome p-3 md:block">
-            <p className="mb-2 px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-              Explorer
+        <div className="flex">
+          <aside className="hidden w-[190px] shrink-0 border-r border-blue-300/10 py-4 md:block">
+            <p className="px-4 font-mono text-[11px] tracking-[0.14em] text-[#5b74a0]">EXPLORER</p>
+            <p className="mt-3 flex items-center gap-1.5 px-4 font-mono text-xs text-[#c9d8f2]">
+              <span aria-hidden="true">▾</span>
+              skills/
             </p>
-            <ul className="space-y-1">
-              {skills.map((group) => {
-                const Icon = icons[group.icon]
-                return (
-                  <li key={group.file}>
-                    <button
-                      type="button"
-                      data-skill-file={group.file}
-                      className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-mono text-[11px] text-slate-400 transition hover:bg-white/5"
-                    >
-                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      {group.file}
-                    </button>
-                  </li>
-                )
-              })}
+            <ul className="mt-1">
+              {skills.map((group) => (
+                <li key={group.file}>
+                  <button
+                    type="button"
+                    data-skill-file={group.file}
+                    onClick={() => selectSkill(group.file)}
+                    className="flex w-full items-center gap-2 py-1.5 pl-8 pr-3 text-left font-mono text-[11px] text-[#9fb6dc] transition hover:bg-white/5"
+                  >
+                    <span className="text-sky-400" aria-hidden="true">
+                      {"{}"}
+                    </span>
+                    {group.file}
+                  </button>
+                </li>
+              ))}
             </ul>
           </aside>
-          <div className="min-w-0 flex-1 p-4 sm:p-6">
-            <p className="font-mono text-xs text-slate-500">
-              {"{"} <span className="text-sky-300">&quot;skills&quot;</span>: {"{"}
+          <div className="min-w-0 flex-1 md:grid md:grid-cols-[54px_1fr]">
+            <span className="hidden border-r border-blue-300/10 pr-3 pt-6 text-right font-mono text-xs leading-5 text-[#6f86ad] md:block">
+              01
+            </span>
+            <p className="px-5 pt-6 font-mono text-[13px] leading-5 md:px-6">
+              <span className="text-[#93a9cf]">{"{ "}</span>
+              <span className="text-[#7dd3fc]">&quot;skills&quot;</span>
+              <span className="text-[#93a9cf]">: {"{"}</span>
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {skills.map((group) => {
-                const Icon = icons[group.icon]
-                return (
-                  <article
-                    key={group.file}
-                    data-skill-card={group.file}
-                    data-install-status="queued"
-                    className="rounded-lg border border-white/10 bg-well p-3"
-                  >
-                    <div className="mb-3 flex items-center gap-2 font-mono text-xs text-sky-200">
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                      {group.file}
-                      <span data-install-readout className="ml-auto text-[10px] uppercase tracking-wide text-slate-500">
-                        queued
-                      </span>
-                    </div>
-                    <ul className="flex flex-wrap gap-1.5">
-                      {group.skills.map((skill) => (
-                        <li
-                          key={skill}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-ink px-2 py-1 font-mono text-[11px] text-slate-200"
-                        >
-                          <Icon className="h-3 w-3 text-sky-400" aria-hidden="true" />
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                )
-              })}
+            <span className="hidden border-r border-blue-300/10 pr-3 pt-4 text-right font-mono text-xs text-[#6f86ad] md:block">
+              02
+            </span>
+            <div className="my-4 grid grid-cols-1 gap-4 px-5 sm:grid-cols-2 md:px-6 lg:grid-cols-3">
+              {skills.map((group) => (
+                <article
+                  key={group.file}
+                  data-skill-card={group.file}
+                  data-install-status="queued"
+                  className="rounded-[14px] border border-blue-300/15 bg-blue-500/[0.05] p-4"
+                >
+                  <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
+                    <p>
+                      <span className="italic text-[#5b74a0]">// </span>
+                      <span className="tracking-[0.14em] text-[#8fa6cc]">{group.label}</span>
+                    </p>
+                    <span data-install-readout className="shrink-0 text-[10px] text-[#6f86ad]">
+                      queued
+                    </span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3">
+                    {group.skills.map((skill) => (
+                      <SkillLogo key={skill.name} skill={skill} />
+                    ))}
+                  </div>
+                </article>
+              ))}
             </div>
-            <p className="mt-4 font-mono text-xs text-slate-500">{"} }"}</p>
+            <span className="hidden border-r border-blue-300/10 pr-3 pb-6 text-right font-mono text-xs leading-5 text-[#6f86ad] md:block">
+              03
+            </span>
+            <p className="px-5 pb-6 font-mono text-[13px] leading-5 text-[#93a9cf] md:px-6">{"} }"}</p>
           </div>
         </div>
       </EditorWindow>

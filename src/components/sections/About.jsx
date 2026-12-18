@@ -48,7 +48,11 @@ export default function About() {
                 "linear-gradient(90deg, transparent 53px, rgba(147,169,207,0.22) 53px, rgba(147,169,207,0.22) 54px, transparent 54px)",
             }}
           >
-            <span data-about-gutter style={{ "--n": 0 }} className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]">
+            <span
+              data-about-gutter
+              style={{ "--n": 0, "--g0": 0, "--g1": 0.1 }}
+              className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]"
+            >
               01
             </span>
             <p className="pb-5 pl-5 font-mono text-sm text-[#c084fc]"># Hi, I'm Fred Kamm</p>
@@ -56,14 +60,14 @@ export default function About() {
             <span data-about-gutter style={{ "--n": 1 }} className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]">
               02
             </span>
-            <p className="pb-5 pl-5 text-[15px] leading-7 text-slate-300">
+            <p data-about-line="2" className="pb-5 pl-5 text-[15px] leading-7 text-slate-300">
               <Words text={firstParagraph} start={0} />
             </p>
 
             <span data-about-gutter style={{ "--n": 2 }} className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]">
               03
             </span>
-            <p className="pl-5 text-[15px] leading-7 text-slate-300">
+            <p data-about-line="3" className="pl-5 text-[15px] leading-7 text-slate-300">
               <Words text={secondParagraph} start={firstCount} />
             </p>
 

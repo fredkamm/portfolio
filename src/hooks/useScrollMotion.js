@@ -11,19 +11,8 @@ function maxScroll() {
   return Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
 }
 
-function pass(el) {
-  if (!el) return 1
-  const rect = el.getBoundingClientRect()
-  const view = window.innerHeight
-  return clamp((view * 0.9 - rect.top) / (view * 0.5 + rect.height * 0.4), 0, 1)
-}
-
-function installLabel(progress, index) {
-  const start = index / 6
-  const end = (index + 1) / 6
-  if (progress >= end - 0.0001) return "✓ installed"
-  if (progress > start) return "installing..."
-  return "queued"
+function follow(rate, dt) {
+  return 1 - Math.exp(-rate * dt)
 }
 
 export default function useScrollMotion() {
@@ -37,22 +26,24 @@ export default function useScrollMotion() {
     const marquee = document.querySelector("[data-marquee]")
     const marqueeStrip = document.querySelector("[data-marquee-strip]")
     const preview = document.querySelector("[data-work-preview]")
-    const about = document.getElementById("about")
-    const services = document.getElementById("do")
+    const workFeatured = document.querySelector("[data-work-featured]")
+    const workRow = document.querySelector("[data-work-row]")
+    const about = document.getElementById("about")?.querySelector(".editor-window")
+    const services = document.getElementById("do")?.querySelector(".editor-window")
+    const skillsWindow = document.getElementById("skills")?.querySelector(".editor-window")
     const portrait = document.querySelector("[data-about-portrait]")
-    const skills = document.getElementById("skills")
     const skillCards = [...document.querySelectorAll("[data-skill-card]")]
     const skillFiles = [...document.querySelectorAll("[data-skill-file]")]
     const skillStatus = document.querySelector("[data-skills-status]")
     const depthNodes = [
       ...document.querySelectorAll(
-        ".editor-window:not([data-hero-window]):not([data-fan]):not([data-about-window])",
+        ".editor-window:not([data-hero-window]):not([data-fan]):not([data-about-window]):not([data-skills-window]):not([data-services-window]):not([data-review-card]):not([data-contact-window])",
       ),
     ]
     const aboutWords = document.querySelectorAll("[data-about-word]").length || 1
-    about?.style.setProperty("--word-step", (0.62 / aboutWords).toFixed(5))
+    const wordStep = 1.18 / Math.max(1, aboutWords - 1)
+    about?.style.setProperty("--word-step", wordStep.toFixed(5))
     const fanNodes = [...document.querySelectorAll("[data-fan]")]
-    const fanGrids = [...document.querySelectorAll("[data-fan-grid]")]
 
     const finishSkills = () => {
       skillCards.forEach((card) => {
@@ -91,8 +82,81 @@ export default function useScrollMotion() {
       marqueeStrip.addEventListener("mouseleave", resumeMarquee)
     }
     let pointer = { inside: false, tx: 0, ty: 0, x: 0, y: 0 }
-    let skillKey = ""
+    const reviewGrid = document.querySelector("[data-review-grid]")
+    const contactWindow = document.querySelector("[data-contact-window]")
+    const contactCards = document.querySelector("[data-contact-cards]")
+    const watched = [about, services, workFeatured, workRow, skillsWindow, reviewGrid, contactWindow, contactCards].filter(Boolean)
+    let skillTimers = []
     let raf = 0
+
+    const resetSkills = () => {
+      skillTimers.forEach((id) => window.clearTimeout(id))
+      skillTimers = []
+      skillCards.forEach((card) => {
+        card.dataset.installStatus = "queued"
+        card.dataset.active = "false"
+        const readout = card.querySelector("[data-install-readout]")
+        if (readout) readout.textContent = "queued"
+      })
+      skillFiles.forEach((button) => {
+        button.dataset.active = "false"
+      })
+      if (skillStatus) skillStatus.textContent = "$ npm install ./skills — 0/6 packages"
+    }
+
+    const playSkills = () => {
+      resetSkills()
+      skillCards.forEach((card, index) => {
+        skillTimers.push(
+          window.setTimeout(() => {
+            if (skillsWindow?.dataset.inview !== "true") return
+            card.dataset.installStatus = "installing..."
+            const readout = card.querySelector("[data-install-readout]")
+            if (readout) readout.textContent = "installing..."
+            skillFiles.forEach((button, fileIndex) => {
+              button.dataset.active = fileIndex === index ? "true" : "false"
+            })
+            skillCards.forEach((node, cardIndex) => {
+              node.dataset.active = cardIndex === index ? "true" : "false"
+            })
+            skillTimers.push(
+              window.setTimeout(() => {
+                if (skillsWindow?.dataset.inview !== "true") return
+                card.dataset.installStatus = "✓ installed"
+                if (readout) readout.textContent = "✓ installed"
+                if (skillStatus) skillStatus.textContent = `$ npm install ./skills — ${index + 1}/6 packages`
+              }, 260),
+            )
+          }, index * 240),
+        )
+      })
+    }
+
+    const markInview = (el, on) => {
+      if ((el.dataset.inview === "true") === on) return
+      el.dataset.inview = on ? "true" : "false"
+      if (el === skillsWindow) {
+        if (on) playSkills()
+        else resetSkills()
+      }
+    }
+
+    const releaseBelow = () => {
+      const limit = window.innerHeight * 0.95
+      watched.forEach((el) => {
+        if (el.getBoundingClientRect().top > limit) markInview(el, false)
+      })
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.35) markInview(entry.target, true)
+        })
+      },
+      { threshold: [0, 0.35] },
+    )
+    watched.forEach((el) => observer.observe(el))
 
     const setY = (y) => {
       expected = y
@@ -124,6 +188,7 @@ export default function useScrollMotion() {
       if (wheeling && performance.now() - lastWheel < 140) return
       target = y
       releaseWheel()
+      releaseBelow()
     }
 
     const onKey = (event) => {
@@ -159,8 +224,12 @@ export default function useScrollMotion() {
     }
 
     const frame = () => {
+      const now = performance.now()
+      const dt = Math.min(0.05, (now - marqueeStamp) / 1000)
+      marqueeStamp = now
+
       if (wheeling && fine.matches) {
-        const next = window.scrollY + (target - window.scrollY) * 0.12
+        const next = window.scrollY + (target - window.scrollY) * follow(7.66, dt)
         if (Math.abs(target - next) < 0.6) {
           setY(target)
           releaseWheel()
@@ -170,9 +239,10 @@ export default function useScrollMotion() {
       }
 
       const y = window.scrollY
-      const raw = y - lastY
-      velocity += (raw - velocity) * 0.22
+      const frameDelta = ((y - lastY) * 0.016667) / Math.max(dt, 0.001)
+      velocity += (frameDelta - velocity) * follow(14.9, dt)
       lastY = y
+      releaseBelow()
       const limit = maxScroll()
       root.style.setProperty("--scroll-p", (limit ? y / limit : 0).toFixed(4))
 
@@ -219,9 +289,6 @@ export default function useScrollMotion() {
       }
 
       if (marquee) {
-        const now = performance.now()
-        const dt = Math.min(0.05, (now - marqueeStamp) / 1000)
-        marqueeStamp = now
         const copies = Number(marquee.dataset.copies) || 3
         const loop = marquee.scrollWidth / copies
         if (loop) {
@@ -241,20 +308,6 @@ export default function useScrollMotion() {
       }
       depthNodes.forEach(tiltFor)
       fanNodes.forEach(tiltFor)
-      fanGrids.forEach((grid) => grid.style.setProperty("--fan-p", pass(grid).toFixed(4)))
-
-      if (about) {
-        const rect = about.getBoundingClientRect()
-        const view = window.innerHeight
-        const progress = clamp((view * 0.72 - rect.top) / (view * 0.54), 0, 1)
-        about.style.setProperty("--about-p", progress.toFixed(4))
-      }
-      if (services) {
-        const rect = services.getBoundingClientRect()
-        const view = window.innerHeight
-        const progress = clamp((view * 0.8 - rect.top) / (view * 0.58), 0, 1)
-        services.style.setProperty("--do-p", progress.toFixed(4))
-      }
       if (portrait) {
         const rect = portrait.getBoundingClientRect()
         const travel = clamp((window.innerHeight - rect.top) / (window.innerHeight + rect.height), 0, 1)
@@ -265,34 +318,13 @@ export default function useScrollMotion() {
         const rect = preview.getBoundingClientRect()
         const shift = clamp((window.innerHeight * 0.5 - rect.top) * 0.07, -22, 22)
         const glare = clamp((window.innerHeight - rect.top) / (window.innerHeight + rect.height), 0, 1)
-        pointer.x += ((pointer.inside ? pointer.tx : 0) - pointer.x) * 0.16
-        pointer.y += ((pointer.inside ? pointer.ty : 0) - pointer.y) * 0.16
+        const glide = follow(10.43, dt)
+        pointer.x += ((pointer.inside ? pointer.tx : 0) - pointer.x) * glide
+        pointer.y += ((pointer.inside ? pointer.ty : 0) - pointer.y) * glide
         preview.style.setProperty("--work-y", shift.toFixed(2))
         preview.style.setProperty("--glare", glare.toFixed(4))
         preview.style.setProperty("--hx", pointer.x.toFixed(3))
         preview.style.setProperty("--hy", pointer.y.toFixed(3))
-      }
-
-      if (skills) {
-        const progress = pass(skills)
-        const parts = skillCards.map((card, index) => installLabel(progress, index))
-        const key = parts.join("|")
-        if (key !== skillKey) {
-          skillKey = key
-          let activeFile = 0
-          parts.forEach((label, index) => {
-            const card = skillCards[index]
-            card.dataset.installStatus = label
-            const readout = card.querySelector("[data-install-readout]")
-            if (readout) readout.textContent = label
-            if (label !== "queued") activeFile = index
-          })
-          skillFiles.forEach((button, index) => {
-            button.dataset.active = index === activeFile ? "true" : "false"
-          })
-          const done = parts.filter((label) => label === "✓ installed").length
-          if (skillStatus) skillStatus.textContent = `$ npm install ./skills — ${done}/6 packages`
-        }
       }
 
       raf = requestAnimationFrame(frame)
@@ -308,6 +340,8 @@ export default function useScrollMotion() {
 
     return () => {
       cancelAnimationFrame(raf)
+      observer.disconnect()
+      skillTimers.forEach((id) => window.clearTimeout(id))
       window.removeEventListener("wheel", onWheel)
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("keydown", onKey)

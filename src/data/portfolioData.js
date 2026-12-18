@@ -140,33 +140,62 @@ export const work = {
 export const skills = [
   {
     file: "frontend.json",
-    icon: "code",
-    skills: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind"],
+    label: "FRONTEND",
+    skills: [
+      { name: "HTML", icon: "html5/html5-original" },
+      { name: "CSS", icon: "css3/css3-original" },
+      { name: "JavaScript", icon: "javascript/javascript-original" },
+      { name: "TypeScript", icon: "typescript/typescript-original" },
+      { name: "React", icon: "react/react-original" },
+      { name: "Tailwind", icon: "tailwindcss/tailwindcss-original" },
+    ],
   },
   {
     file: "backend.json",
-    icon: "boxes",
-    skills: ["Node.js", "Express", "GraphQL", "ASP.NET", "Python"],
+    label: "BACKEND",
+    skills: [
+      { name: "Node.js", icon: "nodejs/nodejs-original" },
+      { name: "Express", icon: "express/express-original", light: true },
+      { name: "GraphQL", icon: "graphql/graphql-plain" },
+      { name: "ASP.NET", icon: "dot-net/dot-net-original" },
+    ],
   },
   {
     file: "3d-gamedev.json",
-    icon: "game",
-    skills: ["Blender", "Unreal Engine 5"],
+    label: "3D & GAME DEV",
+    skills: [
+      { name: "Blender", icon: "blender/blender-original" },
+      { name: "Unreal Engine 5", icon: "unrealengine/unrealengine-original", light: true },
+      { name: "Python", icon: "python/python-original" },
+    ],
   },
   {
     file: "cloud.json",
-    icon: "cloud",
-    skills: ["Cloudflare", "Netlify", "Vercel"],
+    label: "CLOUD",
+    skills: [
+      { name: "Cloudflare", icon: "cloudflare/cloudflare-original" },
+      { name: "Netlify", icon: "netlify/netlify-original" },
+      { name: "Vercel", icon: "vercel/vercel-original", light: true },
+    ],
   },
   {
     file: "data.json",
-    icon: "database",
-    skills: ["SQLite", "MySQL", "MongoDB"],
+    label: "DATA",
+    skills: [
+      { name: "SQLite", icon: "sqlite/sqlite-original" },
+      { name: "MySQL", icon: "mysql/mysql-original" },
+      { name: "MongoDB", icon: "mongodb/mongodb-original" },
+    ],
   },
   {
     file: "tools.json",
-    icon: "wrench",
-    skills: ["Git", "GitHub Actions", "VS Code", "Linux"],
+    label: "TOOLS",
+    skills: [
+      { name: "Git", icon: "git/git-original" },
+      { name: "GitHub Actions", icon: "githubactions/githubactions-original" },
+      { name: "VS Code", icon: "vscode/vscode-original" },
+      { name: "Linux", icon: "linux/linux-original" },
+    ],
   },
 ]
 

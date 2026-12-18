@@ -83,9 +83,11 @@ export default function useScrollMotion() {
     }
     let pointer = { inside: false, tx: 0, ty: 0, x: 0, y: 0 }
     const reviewGrid = document.querySelector("[data-review-grid]")
-    const contactWindow = document.querySelector("[data-contact-window]")
-    const contactCards = document.querySelector("[data-contact-cards]")
-    const watched = [about, services, workFeatured, workRow, skillsWindow, reviewGrid, contactWindow, contactCards].filter(Boolean)
+    const contactSection = document.getElementById("contact")
+    const archiveBar = document.querySelector("[data-work-archive]")
+    const standard = [about, services, skillsWindow, reviewGrid].filter(Boolean)
+    const workEls = [workFeatured, workRow, archiveBar].filter(Boolean)
+    const watched = [...standard, ...workEls, contactSection].filter(Boolean)
     let skillTimers = []
     let raf = 0
 
@@ -148,15 +150,36 @@ export default function useScrollMotion() {
       })
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.35) markInview(entry.target, true)
-        })
-      },
-      { threshold: [0, 0.35] },
-    )
-    watched.forEach((el) => observer.observe(el))
+    const makeObserver = (elements, minRatio) => {
+      if (!elements.length) return null
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= minRatio) markInview(entry.target, true)
+          })
+        },
+        { threshold: [0, minRatio] },
+      )
+      elements.forEach((el) => obs.observe(el))
+      return obs
+    }
+    const observers = [makeObserver(standard, 0.35), makeObserver(workEls, 0.25), makeObserver(contactSection ? [contactSection] : [], 0.12)].filter(Boolean)
+
+    const syncContact = () => {
+      if (!contactSection) return
+      const rect = contactSection.getBoundingClientRect()
+      const view = window.innerHeight
+      if (rect.top > view * 0.95) {
+        markInview(contactSection, false)
+        return
+      }
+      const visible = Math.min(rect.bottom, view) - Math.max(rect.top, 0)
+      const ratio = visible / Math.max(rect.height, 1)
+      const above = rect.bottom <= 0
+      const jumpedIn = rect.top < view * 0.4 && rect.bottom > 0
+      if (ratio >= 0.12 || above || jumpedIn) markInview(contactSection, true)
+    }
+    syncContact()
 
     const setY = (y) => {
       expected = y
@@ -198,7 +221,10 @@ export default function useScrollMotion() {
     }
 
     const onClick = (event) => {
-      if (event.target.closest?.('a[href^="#"]')) releaseWheel()
+      if (event.target.closest?.('a[href^="#"]') || event.target.closest?.("[data-back-to-top]")) {
+        releaseWheel()
+        if (event.target.closest?.("[data-back-to-top]")) target = 0
+      }
     }
 
     const onPointer = (event) => {
@@ -243,6 +269,7 @@ export default function useScrollMotion() {
       velocity += (frameDelta - velocity) * follow(14.9, dt)
       lastY = y
       releaseBelow()
+      syncContact()
       const limit = maxScroll()
       root.style.setProperty("--scroll-p", (limit ? y / limit : 0).toFixed(4))
 
@@ -340,7 +367,7 @@ export default function useScrollMotion() {
 
     return () => {
       cancelAnimationFrame(raf)
-      observer.disconnect()
+      observers.forEach((obs) => obs.disconnect())
       skillTimers.forEach((id) => window.clearTimeout(id))
       window.removeEventListener("wheel", onWheel)
       window.removeEventListener("scroll", onScroll)

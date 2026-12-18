@@ -56,6 +56,7 @@ export default function EditorWindow({
             {compact ? null : (
               <span className="ml-auto inline-flex items-center gap-2 font-mono text-[11px] text-slate-300">
                 <span
+                  data-ready-dot={contact ? "" : undefined}
                   className={`h-2 w-2 rounded-full ${
                     featured
                       ? "bg-[#38bdf8] shadow-[0_0_0_4px_rgba(56,189,248,0.22)]"
@@ -87,7 +88,7 @@ export default function EditorWindow({
       <div className={`${review ? "flex min-h-0 flex-1 flex-col" : ""} ${bodyClassName}`}>{children}</div>
       {footer ? (
         <footer
-          className={`flex items-center justify-between border-t border-blue-300/10 bg-[#081226]/90 font-mono text-[#6f86ad] ${
+          className={`mt-auto flex shrink-0 items-center justify-between border-t border-blue-300/10 bg-[#081226]/90 font-mono text-[#6f86ad] ${
             compact ? "px-3.5 py-2 text-[11.5px]" : "px-4 py-2.5 text-xs"
           }`}
         >

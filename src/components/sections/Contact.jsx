@@ -135,19 +135,19 @@ export default function Contact() {
           }
         >
           <form onSubmit={onSubmit} onKeyDown={onKeyDown} noValidate className="grid grid-cols-[54px_1fr] py-6">
-            <span className="pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">01</span>
-            <p className="pr-5 font-mono text-[13px] italic leading-5 text-[#5b74a0] md:pr-6">
+            <span data-contact-line style={{ "--i": 0 }} className="pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">01</span>
+            <p data-contact-line style={{ "--i": 0 }} className="pr-5 font-mono text-[13px] italic leading-5 text-[#5b74a0] md:pr-6">
               // Fill in the form and hit send
             </p>
 
-            <span className="mt-4 pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">02</span>
-            <p className="mt-4 pr-5 font-mono text-[13.5px] leading-5 md:pr-6">
+            <span data-contact-line style={{ "--i": 1 }} className="mt-4 pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">02</span>
+            <p data-contact-line style={{ "--i": 1 }} className="mt-4 pr-5 font-mono text-[13.5px] leading-5 md:pr-6">
               <span className="text-[#c084fc]">const</span> <span className="text-[#7dd3fc]">message</span>{" "}
               <span className="text-[#93a9cf]">= {"{"}</span>
             </p>
 
-            <span className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">03</span>
-            <div className="mt-4 grid gap-4 pr-5 sm:grid-cols-2 md:pr-6">
+            <span data-contact-line style={{ "--i": 2 }} className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">03</span>
+            <div data-contact-line style={{ "--i": 2 }} className="mt-4 grid gap-4 pr-5 sm:grid-cols-2 md:pr-6">
               <label>
                 <span className="font-mono text-xs text-[#c084fc]">name:</span>
                 <input
@@ -178,8 +178,8 @@ export default function Contact() {
               </label>
             </div>
 
-            <span className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">04</span>
-            <label className="mt-4 block pr-5 md:pr-6">
+            <span data-contact-line style={{ "--i": 3 }} className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">04</span>
+            <label data-contact-line style={{ "--i": 3 }} className="mt-4 block pr-5 md:pr-6">
               <span className="font-mono text-xs text-[#c084fc]">subject:</span>
               <input
                 className={inputClass}
@@ -194,8 +194,8 @@ export default function Contact() {
               {errors.subject ? <span className="mt-1 block text-xs text-rose-300">{errors.subject}</span> : null}
             </label>
 
-            <span className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">05</span>
-            <label className="mt-4 block pr-5 md:pr-6">
+            <span data-contact-line style={{ "--i": 4 }} className="mt-4 pr-3 text-right font-mono text-xs text-[#6f86ad]">05</span>
+            <label data-contact-line style={{ "--i": 4 }} className="mt-4 block pr-5 md:pr-6">
               <span className="font-mono text-xs text-[#c084fc]">message:</span>
               <textarea
                 className={`${inputClass} min-h-32 resize-y`}
@@ -208,11 +208,11 @@ export default function Contact() {
               {errors.message ? <span className="mt-1 block text-xs text-rose-300">{errors.message}</span> : null}
             </label>
 
-            <span className="mt-4 pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">06</span>
-            <p className="mt-4 pr-5 font-mono text-[13.5px] leading-5 text-[#93a9cf] md:pr-6">{"};"}</p>
+            <span data-contact-line style={{ "--i": 5 }} className="mt-4 pr-3 text-right font-mono text-xs leading-5 text-[#6f86ad]">06</span>
+            <p data-contact-line style={{ "--i": 5 }} className="mt-4 pr-5 font-mono text-[13.5px] leading-5 text-[#93a9cf] md:pr-6">{"};"}</p>
 
-            <span className="mt-5 pr-3 text-right font-mono text-xs text-[#6f86ad]">07</span>
-            <div className="mt-5 pr-5 md:pr-6">
+            <span data-contact-line style={{ "--i": 6 }} className="mt-5 pr-3 text-right font-mono text-xs text-[#6f86ad]">07</span>
+            <div data-contact-line style={{ "--i": 6 }} className="mt-5 pr-5 md:pr-6">
               {banner ? (
                 <p
                   role="status"
@@ -256,12 +256,12 @@ export default function Contact() {
                   <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#5b74a0]">
                     {card.label}
                   </span>
-                  <span className="mt-0.5 block truncate text-sm text-slate-200">{card.value}</span>
+                  <span className="mt-0.5 block whitespace-nowrap text-[13px] text-slate-200">{card.value}</span>
                 </span>
               </>
             )
             const className =
-              "flex items-center gap-3 rounded-xl border border-blue-300/15 bg-[#081226]/90 p-3.5 transition hover:border-sky-400/40"
+              "flex items-center gap-2.5 rounded-xl border border-blue-300/15 bg-[#081226]/90 px-3 py-3.5 transition hover:border-sky-400/40"
             return card.href ? (
               <a
                 key={card.label}

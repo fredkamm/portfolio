@@ -33,11 +33,11 @@ export default function Reviews() {
             }
           >
             <p className="font-mono text-xs italic text-[#5b74a0]">// What people have said</p>
-            <p className="mb-3 mt-2 text-4xl font-bold leading-none text-blue-500" aria-hidden="true">
+            <p data-review-mark className="mb-3 mt-2 text-4xl font-bold leading-none text-blue-500" aria-hidden="true">
               “
             </p>
             <blockquote className="flex-1 text-sm leading-relaxed text-slate-300">{review.quote}</blockquote>
-            <footer className="mt-5 flex items-center gap-3 border-t border-blue-300/10 pt-4">
+            <footer data-review-person className="mt-5 flex items-center gap-3 border-t border-blue-300/10 pt-4">
               {review.image ? (
                 <img src={review.image} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
               ) : (

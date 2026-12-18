@@ -4,12 +4,14 @@ import { GithubIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
 import MediaSlot from "../ui/MediaSlot"
 
-function StackPills({ items }) {
+function StackPills({ items, sequence = false }) {
   return (
     <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li
           key={item}
+          data-work-pill={sequence ? "" : undefined}
+          style={sequence ? { "--p": index } : undefined}
           className="rounded-lg border border-blue-300/15 bg-[#0d1b34] px-3 py-1.5 font-mono text-xs text-slate-200"
         >
           <span className="text-[#5b74a0]">&apos;</span>
@@ -61,6 +63,7 @@ export default function Work() {
           <div className="grid grid-cols-1 items-center gap-8 p-6 lg:grid-cols-[1.08fr_0.92fr] lg:p-7">
             <div data-work-preview className="relative overflow-hidden rounded-xl border border-blue-300/15 bg-[#081226]">
               <span data-glare aria-hidden="true" />
+              <span data-work-scan aria-hidden="true" />
               <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-blue-300/10 px-3 py-2.5">
                 <span className="flex gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -73,20 +76,22 @@ export default function Work() {
               <MediaSlot src={featured.image} label={featured.label} alt={featured.title} className="min-h-[300px]" />
             </div>
             <div>
-              <p className="font-mono text-[13.5px]">
+              <p data-work-block style={{ "--i": 0 }} className="font-mono text-[13.5px]">
                 <span className="text-[#c084fc]">export const</span> <span className="text-[#7dd3fc]">featured</span>{" "}
                 <span className="text-[#93a9cf]">= {"{"}</span>
               </p>
-              <h3 className="my-3 text-3xl font-bold text-white">{featured.title}</h3>
-              <p className="font-mono text-[13.5px] leading-7 text-[#86efac]">
+              <h3 data-work-block style={{ "--i": 1 }} className="my-3 text-3xl font-bold text-white">
+                {featured.title}
+              </h3>
+              <p data-work-block style={{ "--i": 2 }} className="font-mono text-[13.5px] leading-7 text-[#86efac]">
                 <span className="block italic text-[#5b74a0]">/**</span>
                 {featured.description}
                 <span className="block italic text-[#5b74a0]">*/</span>
               </p>
-              <div className="mt-4">
+              <div data-work-block style={{ "--i": 3 }} className="mt-4">
                 <StackPills items={featured.stack} />
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div data-work-block style={{ "--i": 4 }} className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={featured.live}
                   target="_blank"
@@ -111,7 +116,7 @@ export default function Work() {
           </div>
         </EditorWindow>
 
-        <div data-work-row className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div data-work-row className="mt-6 grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
           {projects.map((project, index) => (
             <EditorWindow
               key={project.file}
@@ -119,6 +124,8 @@ export default function Work() {
               variant="project"
               file={project.file}
               style={{ "--i": index }}
+              className="flex h-full flex-col"
+              bodyClassName="flex flex-1 flex-col"
               footer={
                 <>
                   <span>{project.file}</span>
@@ -126,32 +133,37 @@ export default function Work() {
                 </>
               }
             >
-              <MediaSlot
-                src={project.image}
-                label={project.label}
-                alt={project.title}
-                className="mx-3.5 mt-3.5 h-[180px] rounded-xl"
-              />
-              <div className="space-y-3 px-3.5 py-4">
+              <div data-work-shot className="relative mx-3.5 mt-3.5 h-[180px] shrink-0 overflow-hidden rounded-xl">
+                <MediaSlot src={project.image} label={project.label} alt={project.title} className="h-full w-full" />
+                <span data-work-shimmer aria-hidden="true" />
+              </div>
+              <div className="flex flex-1 flex-col px-3.5 py-4">
                 <h3 className="text-lg font-semibold text-white">{project.title}</h3>
-                <p className="text-sm leading-relaxed text-[#8fa6cc]">{project.description}</p>
-                <StackPills items={project.stack} />
+                <p className="mt-3 text-sm leading-relaxed text-[#8fa6cc]">{project.description}</p>
+                <div className="mt-auto pt-3">
+                  <StackPills items={project.stack} sequence />
+                </div>
               </div>
             </EditorWindow>
           ))}
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-blue-300/15 bg-[#081226]/90 px-5 py-3.5 font-mono text-xs">
+      <div
+        data-work-archive
+        className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-blue-300/15 bg-[#081226]/90 px-5 py-3.5 font-mono text-xs"
+      >
         <p>
           <span className="text-[#5b74a0]">$ </span>
           <span className="font-medium text-slate-200">ls archive/</span>
           <span className="text-[#6f86ad]"> — earlier projects, shown as a compact list.</span>
         </p>
         <ul className="flex flex-wrap gap-2">
-          {archive.map((item) => (
+          {archive.map((item, index) => (
             <li
               key={item}
+              data-archive-pill
+              style={{ "--i": index }}
               className="rounded-md border border-blue-300/15 bg-blue-500/[0.06] px-2.5 py-1 text-[#9fb6dc]"
             >
               {item}

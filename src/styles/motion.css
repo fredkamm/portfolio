@@ -169,8 +169,7 @@ html[data-hero-open="true"] [data-compile-out] {
   transform-origin: 50% 50%;
 }
 
-[data-about-window],
-[data-contact-window] {
+[data-about-window] {
   transform: translateY(28px);
 }
 
@@ -178,8 +177,57 @@ html[data-hero-open="true"] [data-compile-out] {
   animation: window-rise 0.7s ease-out both;
 }
 
-[data-contact-window][data-inview="true"] {
-  animation: window-rise 0.8s ease-out both;
+[data-contact-window] {
+  opacity: 0;
+  transform: scale(0.96) translateY(24px);
+}
+
+#contact[data-inview="true"] [data-contact-window] {
+  animation: contact-boot 0.65s ease-out both;
+}
+
+@keyframes contact-boot {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-contact-line] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+#contact[data-inview="true"] [data-contact-line] {
+  animation: line-boot 0.45s ease-out both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes line-boot {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#contact[data-inview="true"] [data-ready-dot] {
+  animation: ready-pulse 0.7s ease-out 0.95s both;
+}
+
+@keyframes ready-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 3px rgba(40, 200, 64, 0.28);
+  }
+  45% {
+    transform: scale(1.45);
+    box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.45), 0 0 18px rgba(74, 222, 128, 0.95);
+  }
 }
 
 @keyframes window-rise {
@@ -309,59 +357,235 @@ html[data-hero-open="true"] [data-compile-out] {
   transform: translate3d(0, calc(var(--about-y, 0) * 1px), 0);
 }
 
-[data-work-featured] {
-  transform: translateY(32px);
+[data-work-preview] {
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(0, calc(var(--work-y, 0) * 1px), 0) rotateX(calc(var(--hy, 0) * -7deg))
+    rotateY(calc(var(--hx, 0) * 9deg));
+  transform-style: preserve-3d;
 }
 
-[data-work-featured][data-inview="true"] {
-  animation: feature-rise 0.8s ease-out both;
+[data-work-featured][data-inview="true"] [data-work-preview] {
+  animation: preview-wipe 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes feature-rise {
+@keyframes preview-wipe {
   from {
-    transform: translateY(32px);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    transform: none;
+    clip-path: inset(0 0 0 0);
   }
 }
 
-[data-work-card],
-[data-review-card],
-[data-contact-card] {
+[data-work-scan] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  width: 28%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.72), transparent);
   opacity: 0;
-  transform: translateY(48px) scale(0.95);
 }
 
-[data-work-row][data-inview="true"] > [data-work-card],
-[data-review-grid][data-inview="true"] [data-review-card],
-[data-contact-cards][data-inview="true"] [data-contact-card] {
-  animation: card-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+[data-work-featured][data-inview="true"] [data-work-scan] {
+  animation: scan-wipe 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-[data-work-row][data-inview="true"] > [data-work-card] {
-  animation-delay: calc(var(--i) * 140ms);
+@keyframes scan-wipe {
+  0% {
+    opacity: 1;
+    transform: translateX(-130%);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(430%);
+  }
 }
 
-[data-review-grid][data-inview="true"] [data-review-card] {
-  animation-delay: calc(var(--i) * 150ms);
+[data-work-block] {
+  opacity: 0;
+  transform: translateX(28px);
 }
 
-[data-contact-cards][data-inview="true"] [data-contact-card] {
-  animation-delay: calc(var(--i) * 100ms);
+[data-work-featured][data-inview="true"] [data-work-block] {
+  animation: copy-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 90ms);
 }
 
-@keyframes card-rise {
+@keyframes copy-in {
   to {
     opacity: 1;
     transform: none;
   }
 }
 
-[data-work-preview] {
-  transform: translate3d(0, calc(var(--work-y, 0) * 1px), 0) rotateX(calc(var(--hy, 0) * -7deg))
-    rotateY(calc(var(--hx, 0) * 9deg));
-  transform-style: preserve-3d;
+[data-work-card] {
+  opacity: 0;
+  transform: scale(0.93);
+}
+
+[data-work-row][data-inview="true"] > [data-work-card] {
+  animation: tab-open 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 150ms);
+}
+
+@keyframes tab-open {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-work-shot] > :first-child {
+  transform: scale(1.12);
+}
+
+[data-work-row][data-inview="true"] [data-work-shot] > :first-child {
+  animation: shot-settle 1s ease-out both;
+  animation-delay: calc(var(--i) * 150ms);
+}
+
+@keyframes shot-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+[data-work-shimmer] {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(224, 242, 254, 0.42) 50%, transparent 68%);
+  opacity: 0;
+}
+
+[data-work-row][data-inview="true"] [data-work-shimmer] {
+  animation: shimmer-pass 0.9s ease-out both;
+  animation-delay: calc(var(--i) * 150ms + 0.2s);
+}
+
+@keyframes shimmer-pass {
+  0% {
+    opacity: 1;
+    transform: translateX(-120%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+[data-work-pill] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+[data-work-row][data-inview="true"] [data-work-pill] {
+  animation: pill-pop 0.35s ease-out both;
+  animation-delay: calc(var(--i) * 150ms + 0.32s + var(--p) * 70ms);
+}
+
+@keyframes pill-pop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-archive-pill] {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+[data-work-archive][data-inview="true"] [data-archive-pill] {
+  animation: archive-in 0.4s ease-out both;
+  animation-delay: calc(var(--i) * 85ms);
+}
+
+@keyframes archive-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-review-card] {
+  opacity: 0;
+  transform: perspective(1100px) rotateY(-18deg) translateX(-18px);
+  transform-origin: left center;
+}
+
+[data-review-grid][data-inview="true"] [data-review-card] {
+  animation: review-hinge 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 180ms);
+}
+
+@keyframes review-hinge {
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateY(0deg) translateX(0);
+  }
+}
+
+[data-review-mark] {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+[data-review-grid][data-inview="true"] [data-review-mark] {
+  animation: quote-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 180ms + 180ms);
+}
+
+@keyframes quote-pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+[data-review-person] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-review-grid][data-inview="true"] [data-review-person] {
+  animation: person-in 0.45s ease-out both;
+  animation-delay: calc(var(--i) * 180ms + 280ms);
+}
+
+@keyframes person-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-contact-card] {
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+}
+
+#contact[data-inview="true"] [data-contact-card] {
+  animation: contact-card 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.85s + var(--i) * 90ms);
+}
+
+@keyframes contact-card {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 [data-glare] {
@@ -496,13 +720,26 @@ html[data-hero-open="true"] [data-compile-out] {
   [data-contact-card],
   [data-about-window],
   [data-work-featured],
-  [data-contact-window] {
+  [data-contact-window],
+  [data-work-preview],
+  [data-work-block],
+  [data-work-pill],
+  [data-archive-pill],
+  [data-review-mark],
+  [data-review-person],
+  [data-contact-line],
+  [data-work-shot] > :first-child {
     opacity: 1 !important;
     filter: none !important;
     clip-path: none !important;
     transform: none !important;
     animation: none !important;
     pointer-events: auto !important;
+  }
+
+  [data-work-scan],
+  [data-work-shimmer] {
+    display: none !important;
   }
 
   [data-about-gutter] {
@@ -572,12 +809,25 @@ html[data-hero-open="true"] [data-compile-out] {
   [data-contact-card],
   [data-about-window],
   [data-work-featured],
-  [data-contact-window] {
+  [data-contact-window],
+  [data-work-preview],
+  [data-work-block],
+  [data-work-pill],
+  [data-archive-pill],
+  [data-review-mark],
+  [data-review-person],
+  [data-contact-line],
+  [data-work-shot] > :first-child {
     opacity: 1 !important;
     clip-path: none !important;
     filter: none !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  [data-work-scan],
+  [data-work-shimmer] {
+    display: none !important;
   }
 
   [data-about-gutter] {

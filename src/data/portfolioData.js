@@ -107,8 +107,8 @@ export const work = {
       file: "unreal-engine-5.tsx",
       title: "Unreal Engine 5 Game",
       status: "in-development",
-      label: "unreal-preview.png",
-      image: "",
+      label: "unreal_engine_game.webp",
+      image: "/unreal_engine_game.webp",
       description:
         "A game in progress in Unreal Engine 5 — environments, Blueprints, and the first playable loops.",
       stack: ["Unreal Engine 5", "Blueprints"],

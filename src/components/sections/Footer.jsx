@@ -13,22 +13,30 @@ const navigate = [
 ]
 
 const iconLink =
-  "inline-flex h-9 w-9 items-center justify-center rounded-md border border-blue-300/20 text-slate-300 transition hover:border-sky-400/40 hover:text-sky-300"
+  "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-300/20 text-slate-300 transition hover:border-sky-400/40 hover:text-sky-300"
+
+const columnLabel = "font-mono text-[11px] tracking-[0.14em] text-sky-400/90"
 
 export default function Footer() {
   return (
-    <footer className="border-t border-blue-300/10">
+    <footer className="relative border-t border-white/[0.06]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-px w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-blue-500/60 to-transparent shadow-[0_0_16px_1px_rgba(56,189,248,0.45)]"
+      />
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 pb-8 pt-14 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
         <div>
           <p className="font-['Alex_Brush'] text-[28px] leading-none text-slate-100">Fred Kamm</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
             Full-stack web apps, 3D visuals & games in Blender and Unreal Engine 5, client websites, and IT consulting.
           </p>
-          <p className="mt-3 font-mono text-xs text-[#6f86ad]">{profile.role}</p>
+          <p className="mt-3 max-w-[16rem] font-mono text-[11.5px] leading-relaxed text-sky-300/65 text-balance">
+            {profile.role}
+          </p>
         </div>
         <div>
-          <p className="font-mono text-[11px] tracking-[0.16em] text-[#5b74a0]">NAVIGATE</p>
-          <ul className="mt-3 space-y-1.5">
+          <p className={columnLabel}>NAVIGATE</p>
+          <ul className="mt-3 space-y-2">
             {navigate.map(([id, label]) => (
               <li key={id}>
                 <a href={`#${id}`} className="text-sm text-slate-300 hover:text-sky-300">
@@ -39,8 +47,8 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-mono text-[11px] tracking-[0.16em] text-[#5b74a0]">CONNECT</p>
-          <ul className="mt-3 space-y-1.5 text-sm text-slate-300">
+          <p className={columnLabel}>CONNECT</p>
+          <ul className="mt-3 space-y-2 text-sm text-slate-300">
             <li>
               <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-sky-300">
                 GitHub ↗
@@ -64,7 +72,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-mono text-[11px] tracking-[0.16em] text-[#5b74a0]">GET IN TOUCH</p>
+          <p className={columnLabel}>GET IN TOUCH</p>
           <a href={`mailto:${profile.email}`} className="mt-3 block text-sm text-slate-200 hover:text-sky-300">
             {profile.email}
           </a>
@@ -82,8 +90,9 @@ export default function Footer() {
           </div>
           <button
             type="button"
-            onClick={() => document.getElementById("home")?.scrollIntoView({ behavior: "smooth" })}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-blue-300/20 px-3 py-1.5 text-sm text-slate-200 transition hover:border-sky-400/40"
+            data-back-to-top
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/[0.08] px-4 py-2 text-[13px] text-slate-200 transition hover:border-blue-400/60 hover:bg-blue-500/[0.16]"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             Back to top

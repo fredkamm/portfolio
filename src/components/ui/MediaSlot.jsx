@@ -1,0 +1,34 @@
+export default function MediaSlot({ src, alt = "", label = "", className = "" }) {
+  const frame = `relative overflow-hidden bg-well ${className}`
+  const initials = label.length > 0 && label.length <= 4 && !/[\s.]/.test(label)
+
+  if (src) {
+    return <img src={src} alt={alt || label} className={`h-full w-full object-cover ${frame}`} />
+  }
+
+  return (
+    <div className={`flex items-center justify-center ${frame}`}>
+      <div
+        className="pointer-events-none absolute inset-0 opacity-70"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(56,189,248,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.09) 1px, transparent 1px)",
+          backgroundSize: initials ? "10px 10px" : "22px 22px",
+        }}
+      />
+      <div className="pointer-events-none absolute inset-2 rounded-md border border-sky-400/25 sm:inset-3" />
+      <div className="relative px-3 text-center">
+        {initials ? (
+          <p className="font-mono text-sm font-medium tracking-wide text-sky-100">{label}</p>
+        ) : (
+          <>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-sky-300/80">
+              Coming soon
+            </p>
+            {label ? <p className="mt-2 font-mono text-sm text-slate-100">{label}</p> : null}
+          </>
+        )}
+      </div>
+    </div>
+  )
+}

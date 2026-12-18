@@ -29,15 +29,12 @@ export default function Work() {
         <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Selected work</h2>
       </header>
 
-      <div data-work-track className="flex gap-4 overflow-x-auto pb-2">
-        <EditorWindow
-          file={featured.file}
-          badge="featured"
-          className="w-[88vw] max-w-[920px] shrink-0 sm:w-[720px] lg:w-[920px]"
-        >
+      <div data-work-track className="space-y-4">
+        <EditorWindow file={featured.file} badge="featured" className="w-full">
           <div className="grid lg:grid-cols-2">
             <div className="border-b border-white/10 p-4 lg:border-b-0 lg:border-r">
-              <div className="overflow-hidden rounded-lg border border-white/10 bg-well">
+              <div data-work-preview className="relative overflow-hidden rounded-lg border border-white/10 bg-well">
+                <span data-glare aria-hidden="true" />
                 <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
                   <span className="h-2 w-2 rounded-full bg-slate-600" />
                   <span className="h-2 w-2 rounded-full bg-slate-600" />
@@ -88,12 +85,15 @@ export default function Work() {
           </div>
         </EditorWindow>
 
-        {projects.map((project) => (
+        <div data-fan-grid className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {projects.map((project, index) => (
           <EditorWindow
             key={project.file}
+            data-fan
+            style={{ "--i": index, "--fan-x": [-1, 0, 1][index], "--fan-y": 0.6 }}
             file={project.file}
             badge={project.status}
-            className="w-[300px] shrink-0"
+            className="w-full min-w-0"
           >
             <MediaSlot
               src={project.image}
@@ -108,6 +108,7 @@ export default function Work() {
             </div>
           </EditorWindow>
         ))}
+        </div>
       </div>
 
       <div className="mt-4 overflow-x-auto rounded-lg border border-white/10 bg-well px-4 py-3 font-mono text-xs text-slate-400">

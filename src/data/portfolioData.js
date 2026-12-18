@@ -1,7 +1,7 @@
 export const profile = {
   name: "Fred Kamm",
   handle: "fredkamm",
-  role: "Full-Stack Developer & IT Consultant",
+  role: "Full-Stack Developer · 3D & Game Creator · IT Consultant",
   location: "Bucks County, PA",
   email: "fred.kamm95@gmail.com",
   site: "https://fredkamm.com",
@@ -13,9 +13,9 @@ export const profile = {
   resume: "/resume.pdf",
   portrait: "",
   portraitLabel: "fred.png",
-  headline: "Web apps, client sites, and tools people actually open.",
-  lead: "I use a creative background to build clearer interfaces — React on the front, Node and SQL behind it, plus client work and the occasional 3D project. Fantasy Stat Nerds is live for Sleeper leagues.",
-  bio: "Full-stack developer and IT consultant in Bucks County. I build web apps, client sites, and Fantasy Stat Nerds.",
+  headline: "Full-stack web apps, 3D visuals, and video games.",
+  lead: "I build full-stack web apps, 3D visuals and video games in Blender and Unreal Engine 5, and IT solutions that hold up in production. Fantasy Stat Nerds is live for Sleeper leagues.",
+  bio: "Full-stack developer, 3D and game creator, and IT consultant in Bucks County. I build web apps, Blender and Unreal Engine 5 work, and the systems around them.",
 }
 
 export const navTabs = [
@@ -30,66 +30,63 @@ export const navTabs = [
 
 export const stackMarquee = [
   "React",
-  "JavaScript",
-  "Tailwind CSS",
+  "TypeScript",
   "Node.js",
-  "Express",
-  "SQL",
-  "MySQL",
-  "MongoDB",
+  "Cloudflare Workers",
+  "Blender",
   "Unreal Engine 5",
-  "Git",
-  "Adobe Photoshop",
+  "Tailwind CSS",
+  "SQL",
+  "Python",
 ]
 
 export const about = {
   file: "about.md",
   title: "Hi, I'm Fred Kamm",
   paragraphs: [
-    "I am a web developer leveraging a creative background to build a more intuitive experience on the web. I like work that is clear on a phone, solid under the hood, and specific to the person using it.",
-    "I earned a full-stack certificate from the University of Pennsylvania Coding Boot Camp and an associate degree in web and multimedia design from Bucks County Community College. Day to day I consult on SQL, integrations, and SharePoint, and I still take freelance sites.",
-    "The project I keep shipping in public is Fantasy Stat Nerds — league history, drafts, lineups, waivers, and gameday for Sleeper NFL leagues. Game and 3D work sits beside that, in development.",
+    "I'm a full-stack developer, IT consultant, and 3D creator who uses a creative background to build intuitive experiences across the web, 3D visuals, and games. I earned a certificate in full stack development from The University of Pennsylvania Coding Bootcamp, and I hold an associate degree in Web Design from Bucks County Community College.",
+    "I'm an innovative problem solver with a passion for building apps, custom screensavers, and games in Blender and Unreal Engine 5—always focused on clean, responsive design. With each project, my aim is to engage the people using it for an impactful experience.",
   ],
   meta: {
-    role: "IT Consultant & Full-Stack Developer",
-    location: "Bucks County, PA",
-    education: "A.A. Web & Multimedia Design, Bucks County Community College",
-    certificate: "Full-Stack Web Development, University of Pennsylvania",
+    role: "IT Consultant · Proactive Performance Solutions",
+    location: "Bucks County, Pennsylvania",
+    education: "Associate degree in Web Design",
+    certificate: "Full Stack Development · UPenn",
   },
 }
 
 export const whatIDo = [
   {
     index: "01",
-    fn: "fullStackWebApps",
+    fn: "buildWebApps",
     icon: "code",
     title: "Full-Stack Web Apps",
     description:
-      "Interfaces in React and Tailwind, APIs in Node and Express, and data in SQL or MongoDB — shipped as one product, not a pile of pages.",
+      "React, TypeScript, Node.js, SQL, and edge APIs on Cloudflare Workers built to hold up in production.",
   },
   {
     index: "02",
-    fn: "gameAnd3d",
+    fn: "create3DAndGames",
     icon: "game",
-    title: "3D & Game Development",
+    title: "3D Visuals & Games",
     description:
-      "Real-time scenes and gameplay in Unreal Engine 5, plus visual experiments that borrow the same eye for light, motion, and layout.",
+      "Custom 3D screensavers, environments, and video games built in Blender and Unreal Engine 5.",
   },
   {
     index: "03",
-    fn: "clientWebsites",
+    fn: "shipClientSites",
     icon: "globe",
     title: "Client Websites",
     description:
-      "Sites for local businesses: a clear story, a way to get in touch, and a look that matches the work they already do.",
+      "Fast, mobile-first websites designed, built, and deployed cleanly for small businesses and creators.",
   },
   {
     index: "04",
-    fn: "itConsulting",
+    fn: "consultITSystems",
     icon: "briefcase",
     title: "IT Consulting",
     description:
-      "SQL data work, system integrations, frontend and API support, and SharePoint migrations that leave a client site people can actually use.",
+      "Practical systems consulting, troubleshooting, and custom software solutions through Proactive Performance Solutions.",
   },
 ]
 
@@ -103,7 +100,7 @@ export const work = {
     source: "https://github.com/fredkamm",
     description:
       "Your league's history, by the numbers. Head-to-head records, playoff runs, drafts and pick lineage, lineup help, waivers, a playoff machine, and live gameday — for Sleeper NFL leagues.",
-    stack: ["React", "JavaScript", "Tailwind CSS"],
+    stack: ["React", "Vite", "TypeScript", "Tailwind", "Cloudflare Workers"],
   },
   projects: [
     {
@@ -119,7 +116,7 @@ export const work = {
     {
       file: "screensavers.tsx",
       title: "3D Screensavers",
-      status: "coming-soon",
+      status: "in-development",
       label: "screensaver.png",
       image: "",
       description:
@@ -144,32 +141,32 @@ export const skills = [
   {
     file: "frontend.json",
     icon: "code",
-    skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Bootstrap"],
+    skills: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind"],
   },
   {
     file: "backend.json",
     icon: "boxes",
-    skills: ["Node.js", "Express", "REST APIs"],
+    skills: ["Node.js", "Express", "GraphQL", "ASP.NET", "Python"],
   },
   {
     file: "3d-gamedev.json",
     icon: "game",
-    skills: ["Unreal Engine 5", "Blueprints", "Adobe Animate"],
+    skills: ["Blender", "Unreal Engine 5"],
   },
   {
     file: "cloud.json",
     icon: "cloud",
-    skills: ["GitHub", "GitHub Pages", "SharePoint"],
+    skills: ["Cloudflare", "Netlify", "Vercel"],
   },
   {
     file: "data.json",
     icon: "database",
-    skills: ["SQL", "MySQL", "MongoDB"],
+    skills: ["SQLite", "MySQL", "MongoDB"],
   },
   {
     file: "tools.json",
     icon: "wrench",
-    skills: ["Git", "VS Code", "Photoshop", "Premiere", "Adobe Animate"],
+    skills: ["Git", "GitHub Actions", "VS Code", "Linux"],
   },
 ]
 
@@ -205,5 +202,5 @@ export const reviews = [
 
 export const contact = {
   heading: "Have an idea? Let's talk about it.",
-  formEndpoint: "",
+  formEndpoint: "https://getform.io/f/7676c069-e04f-4b7d-957f-93f542a8679b",
 }

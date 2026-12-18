@@ -11,9 +11,16 @@ export default function Reviews() {
           What other people say
         </h2>
       </header>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {reviews.map((review) => (
-          <EditorWindow key={review.file} file={review.file} badge="review" bodyClassName="flex h-full flex-col p-4">
+      <div data-fan-grid className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((review, index) => (
+          <EditorWindow
+            key={review.file}
+            data-fan
+            style={{ "--i": index, "--fan-x": [-1, 0, 1][index], "--fan-y": index === 1 ? -0.4 : 0.45 }}
+            file={review.file}
+            badge="review"
+            bodyClassName="flex h-full flex-col p-4"
+          >
             <blockquote className="flex-1 text-sm leading-relaxed text-slate-300">
               <span className="text-sky-400">&ldquo;</span>
               {review.quote}

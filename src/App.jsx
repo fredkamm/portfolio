@@ -1,3 +1,4 @@
+import useScrollMotion from "./hooks/useScrollMotion"
 import Header from "./components/sections/Header"
 import Hero from "./components/sections/Hero"
 import About from "./components/sections/About"
@@ -9,6 +10,7 @@ import Contact from "./components/sections/Contact"
 import Footer from "./components/sections/Footer"
 
 export default function App() {
+  useScrollMotion()
   return (
     <>
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">

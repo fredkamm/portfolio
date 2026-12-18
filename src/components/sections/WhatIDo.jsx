@@ -9,34 +9,58 @@ const icons = {
   briefcase: Briefcase,
 }
 
+const motion = [
+  { kind: "outer", fanX: 1, delay: 0 },
+  { kind: "inner", fanX: 0, delay: 0.08 },
+  { kind: "inner", fanX: 0, delay: 0.16 },
+  { kind: "outer", fanX: -1, delay: 0.06 },
+]
+
 export default function WhatIDo() {
   return (
-    <section id="do" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section id="do" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
       <header className="mb-6">
-        <p className="font-mono text-xs text-sky-400">// what-i-do.ts</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">What I do</h2>
-      </header>
-      <EditorWindow file="what-i-do.ts" badge="4 exports" bodyClassName="p-4 sm:p-6">
-        <p className="font-mono text-xs text-slate-500">
-          <span className="text-sky-300">export const</span> whatIDo = [
+        <p className="font-mono text-xs">
+          <span className="italic text-[#5b74a0]">// </span>
+          <span className="text-[#c084fc]">what-i-do.ts</span>
         </p>
-        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {whatIDo.map((item) => {
-            const Icon = icons[item.icon]
-            return (
-              <article key={item.fn} className="rounded-lg border border-white/10 bg-well p-4">
-                <div className="flex items-center justify-between">
-                  <Icon className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                  <span className="font-mono text-[11px] text-slate-500">{item.index}</span>
-                </div>
-                <p className="mt-4 font-mono text-[11px] text-blue-300">fn {item.fn}()</p>
-                <h3 className="mt-2 text-base font-medium text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.description}</p>
-              </article>
-            )
-          })}
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          What I <span className="text-sky-400">do</span>
+        </h2>
+      </header>
+      <EditorWindow variant="services" file="what-i-do.ts" status="TypeScript">
+        <div className="md:grid md:grid-cols-[54px_1fr]">
+          <div className="hidden border-r border-blue-300/10 md:block" aria-hidden="true" />
+          <div className="px-5 py-6 md:px-6">
+            <p className="font-mono text-[13px]">
+              <span className="text-[#c084fc]">export const</span> <span className="text-[#7dd3fc]">services</span>{" "}
+              <span className="text-[#93a9cf]">= [</span>
+            </p>
+            <div className="my-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {whatIDo.map((item, index) => {
+                const Icon = icons[item.icon]
+                const pose = motion[index]
+                return (
+                  <article
+                    key={item.fn}
+                    data-service={pose.kind}
+                    style={{ "--fan-x": pose.fanX, "--delay": pose.delay }}
+                    className="relative rounded-[14px] border border-blue-300/15 bg-blue-500/[0.05] p-5 transition-colors hover:border-sky-400/40 hover:bg-blue-500/[0.09]"
+                  >
+                    <span className="absolute right-4 top-4 font-mono text-xs text-[#3b5686]">{item.index}</span>
+                    <span className="mb-4 inline-flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-600/35 to-sky-500/20 text-sky-300">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <p className="mb-1.5 font-mono text-xs italic text-[#5b74a0]">{item.fn}()</p>
+                    <h3 className="text-[19px] font-semibold text-white">{item.title}</h3>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-slate-400">{item.description}</p>
+                  </article>
+                )
+              })}
+            </div>
+            <p className="font-mono text-[13px] text-[#93a9cf]">];</p>
+          </div>
         </div>
-        <p className="mt-4 font-mono text-xs text-slate-500">]</p>
       </EditorWindow>
     </section>
   )

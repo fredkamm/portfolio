@@ -5,43 +5,99 @@ import MediaSlot from "../ui/MediaSlot"
 const metaKeys = ["role", "location", "education", "certificate"]
 
 export default function About() {
+  const [firstParagraph, secondParagraph] = about.paragraphs
+  const firstCount = firstParagraph.split(" ").length
+
   return (
-    <section id="about" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section id="about" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
       <header className="mb-6">
-        <p className="font-mono text-xs text-sky-400">// about.md</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{about.title}</h2>
+        <p className="font-mono text-xs text-[#c084fc]"># about.md</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          Hi, I’m <span className="text-sky-400">Fred Kamm</span>
+        </h2>
       </header>
-      <EditorWindow file="about.md" secondary={profile.portraitLabel} badge="Markdown">
-        <div className="grid lg:grid-cols-[minmax(0,280px)_1fr]">
-          <div className="border-b border-white/10 p-4 lg:border-b-0 lg:border-r">
-            <MediaSlot
-              src={profile.portrait}
-              label={profile.portraitLabel}
-              alt={profile.name}
-              className="aspect-[4/5] min-h-[240px] rounded-lg"
-            />
-          </div>
-          <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-4 p-4 sm:p-6">
-            {about.paragraphs.map((paragraph, index) => (
-              <div key={paragraph} className="contents">
-                <span className="font-mono text-xs text-slate-600">{String(index + 1).padStart(2, "0")}</span>
-                <p className="text-sm leading-relaxed text-slate-300">{paragraph}</p>
+      <EditorWindow
+        data-about-window
+        variant="about"
+        file="about.md"
+        secondary={profile.portraitLabel}
+        status="Markdown"
+      >
+        <div className="grid lg:grid-cols-[minmax(280px,0.86fr)_1.14fr]">
+          <div className="flex min-h-[440px] flex-col border-b border-blue-300/10 lg:border-b-0 lg:border-r">
+            <div className="flex h-[38px] shrink-0 items-center justify-between border-b border-blue-300/10 px-4 font-mono text-xs text-[#6f86ad]">
+              <span>PREVIEW</span>
+              <span>{profile.portraitLabel}</span>
+            </div>
+            <div className="relative min-h-[440px] flex-1 overflow-hidden">
+              <div data-about-portrait className="absolute inset-x-0 -top-4 bottom-[-16px]">
+                <MediaSlot
+                  src={profile.portrait}
+                  label={profile.portraitLabel}
+                  alt={profile.name}
+                  className="h-full min-h-[440px] w-full"
+                />
               </div>
-            ))}
-            <span className="font-mono text-xs text-slate-600">
-              {String(about.paragraphs.length + 1).padStart(2, "0")}
+            </div>
+          </div>
+
+          <div
+            className="grid grid-cols-[54px_1fr] py-8 pr-8"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, transparent 53px, rgba(147,169,207,0.22) 53px, rgba(147,169,207,0.22) 54px, transparent 54px)",
+            }}
+          >
+            <span data-about-gutter style={{ "--n": 0 }} className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]">
+              01
             </span>
-            <dl className="grid gap-1.5 rounded-lg border border-white/10 bg-well p-3 font-mono text-xs">
-              {metaKeys.map((key) => (
-                <div key={key} className="grid gap-1 sm:grid-cols-[7.5rem_1fr]">
-                  <dt className="text-sky-300">{key}</dt>
-                  <dd className="text-slate-300">{about.meta[key]}</dd>
-                </div>
+            <p className="pb-5 pl-5 font-mono text-sm text-[#c084fc]"># Hi, I'm Fred Kamm</p>
+
+            <span data-about-gutter style={{ "--n": 1 }} className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]">
+              02
+            </span>
+            <p className="pb-5 pl-5 text-[15px] leading-7 text-slate-300">
+              <Words text={firstParagraph} start={0} />
+            </p>
+
+            <span data-about-gutter style={{ "--n": 2 }} className="pr-3 pt-0.5 text-right font-mono text-xs text-[#6f86ad]">
+              03
+            </span>
+            <p className="pl-5 text-[15px] leading-7 text-slate-300">
+              <Words text={secondParagraph} start={firstCount} />
+            </p>
+
+            <span
+              data-about-gutter
+              style={{ "--n": 3 }}
+              className="mt-6 pr-3 pt-5 text-right font-mono text-xs text-[#6f86ad]"
+            >
+              04
+            </span>
+            <div className="mt-6 space-y-2 border-t border-blue-300/10 pl-5 pt-5 font-mono text-[13px] leading-6">
+              {metaKeys.map((key, index) => (
+                <p key={key} data-about-meta style={{ "--i": index }}>
+                  <span className="text-[#c084fc]">{key}</span>
+                  <span className="text-[#93a9cf]">: </span>
+                  <span className="text-[#86efac]">&quot;{about.meta[key]}&quot;</span>
+                </p>
               ))}
-            </dl>
+            </div>
           </div>
         </div>
       </EditorWindow>
     </section>
   )
+}
+
+function Words({ text, start }) {
+  const words = text.split(" ")
+  return words.map((word, index) => (
+    <span key={`${word}-${index}`}>
+      <span data-about-word style={{ "--w": start + index }}>
+        {word}
+      </span>
+      {index < words.length - 1 ? " " : null}
+    </span>
+  ))
 }

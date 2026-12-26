@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local 3D avatar sources, Mixamo clips, textures, scripts, and debug renders
+blender-avatar/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

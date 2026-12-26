@@ -2,7 +2,7 @@ import { ArrowRight, Mail, MapPin, Radio } from "lucide-react"
 import { profile, stackMarquee } from "../../data/portfolioData"
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
-import MediaSlot from "../ui/MediaSlot"
+import HeroAvatar from "../ui/HeroAvatar"
 
 const source = [
   "// Welcome to my portfolio",
@@ -143,13 +143,14 @@ export default function Hero() {
                       backgroundSize: "18px 18px",
                     }}
                   >
-                    <div data-hero-portrait className="relative h-[420px] lg:h-[460px]">
-                      <MediaSlot
-                        src={profile.portrait}
-                        label={profile.portraitLabel}
-                        alt={profile.name}
-                        className="absolute inset-0 h-full w-full rounded-2xl"
-                      />
+                    <div data-hero-portrait className="relative mx-auto aspect-square w-full max-w-[460px]">
+                      <div className="absolute inset-0 overflow-hidden rounded-2xl border border-sky-400/15 bg-[#060d1c] shadow-[0_0_48px_rgba(56,189,248,0.18)]">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(56,189,248,0.16),transparent_62%)]"
+                        />
+                        <HeroAvatar />
+                      </div>
                       <div
                         data-chip="loc"
                         className="absolute left-3 top-3 z-10 flex max-w-[16rem] items-center gap-2.5 rounded-xl border border-blue-300/20 bg-[#081226]/85 px-3.5 py-2.5 text-slate-100 shadow-editor backdrop-blur-md"

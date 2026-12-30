@@ -1,6 +1,6 @@
-import { about, profile } from "../../data/portfolioData"
+import { about } from "../../data/portfolioData"
+import DeskScene from "../ui/DeskScene"
 import EditorWindow from "../ui/EditorWindow"
-import MediaSlot from "../ui/MediaSlot"
 
 const metaKeys = ["role", "location", "education", "certificate"]
 
@@ -20,23 +20,18 @@ export default function About() {
         data-about-window
         variant="about"
         file="about.md"
-        secondary={profile.portraitLabel}
+        secondary={about.sceneLabel}
         status="Markdown"
       >
         <div className="grid lg:grid-cols-[minmax(280px,0.86fr)_1.14fr]">
           <div className="flex min-h-[440px] flex-col border-b border-blue-300/10 lg:border-b-0 lg:border-r">
             <div className="flex h-[38px] shrink-0 items-center justify-between border-b border-blue-300/10 px-4 font-mono text-xs text-[#6f86ad]">
               <span>PREVIEW</span>
-              <span>{profile.portraitLabel}</span>
+              <span>{about.sceneLabel}</span>
             </div>
             <div className="relative min-h-[440px] flex-1 overflow-hidden">
               <div data-about-portrait className="absolute inset-x-0 -top-4 bottom-[-16px]">
-                <MediaSlot
-                  src={profile.portrait}
-                  label={profile.portraitLabel}
-                  alt={profile.name}
-                  className="h-full min-h-[440px] w-full"
-                />
+                <DeskScene />
               </div>
             </div>
           </div>

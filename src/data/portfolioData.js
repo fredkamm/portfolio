@@ -42,6 +42,7 @@ export const stackMarquee = [
 
 export const about = {
   file: "about.md",
+  sceneLabel: "vibe-coding.glb",
   title: "Hi, I'm Fred Kamm",
   paragraphs: [
     "I'm a full-stack developer, IT consultant, and 3D creator who uses a creative background to build intuitive experiences across the web, 3D visuals, and games. I earned a certificate in full stack development from The University of Pennsylvania Coding Bootcamp, and I hold an associate degree in Web Design from Bucks County Community College.",

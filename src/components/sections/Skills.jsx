@@ -1,6 +1,35 @@
 import { useState } from "react"
+import {
+  Bot,
+  Box,
+  BrickWall,
+  Bug,
+  Building2,
+  MessageSquare,
+  MonitorCog,
+  Network,
+  Radar,
+  Share2,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react"
 import { skills } from "../../data/portfolioData"
 import EditorWindow from "../ui/EditorWindow"
+
+const lucideIcons = {
+  Bot,
+  Box,
+  BrickWall,
+  Bug,
+  Building2,
+  MessageSquare,
+  MonitorCog,
+  Network,
+  Radar,
+  Share2,
+  ShieldCheck,
+  Terminal,
+}
 
 function selectSkill(file) {
   document.querySelectorAll("[data-skill-file], [data-skill-card]").forEach((node) => {
@@ -11,11 +40,14 @@ function selectSkill(file) {
 
 function SkillLogo({ skill }) {
   const [failed, setFailed] = useState(false)
+  const Icon = lucideIcons[skill.lucide]
 
   return (
     <figure className="flex flex-col items-center">
       <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-300/15 bg-[#0a162d] p-2.5">
-        {failed ? (
+        {Icon ? (
+          <Icon className="h-full w-full text-sky-400" aria-hidden="true" />
+        ) : failed ? (
           <span className="text-center font-mono text-[9px] leading-tight text-sky-200">{skill.name}</span>
         ) : (
           <img
@@ -44,7 +76,7 @@ export default function Skills() {
             Skills & <span className="text-sky-400">technologies</span>
           </h2>
         </div>
-        <p className="text-sm text-[#8fa6cc]">The languages, frameworks, and tools I build with.</p>
+        <p className="text-sm text-[#8fa6cc]">The languages, platforms, and tools I work with.</p>
       </header>
       <EditorWindow
         data-skills-window
@@ -59,7 +91,7 @@ export default function Skills() {
               skills.json
             </span>
             <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-              <span data-skills-status>$ npm install ./skills — 0/6 packages</span>
+              <span data-skills-status>{`$ npm install ./skills: 0/${skills.length} packages`}</span>
               <span>UTF-8 · JSON</span>
             </span>
           </>

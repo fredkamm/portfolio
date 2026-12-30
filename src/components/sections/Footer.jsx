@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 const navigate = [
   ["home", "Home"],
   ["about", "About"],
-  ["do", "What I do"],
+  ["do", "Services"],
   ["work", "Work"],
   ["skills", "Skills"],
   ["reviews", "Reviews"],
@@ -28,7 +28,7 @@ export default function Footer() {
         <div>
           <p className="font-['Alex_Brush'] text-[28px] leading-none text-slate-100">Fred Kamm</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
-            Full-stack web apps, 3D visuals & games in Blender and Unreal Engine 5, client websites, and IT consulting.
+            Web applications, automation, cloud systems, and interactive 3D, designed and built from start to finish.
           </p>
           <p className="mt-3 max-w-[16rem] font-mono text-[11.5px] leading-relaxed text-sky-300/65 text-balance">
             {profile.role}
@@ -76,7 +76,7 @@ export default function Footer() {
           <a href={`mailto:${profile.email}`} className="mt-3 block text-sm text-slate-200 hover:text-sky-300">
             {profile.email}
           </a>
-          <p className="mt-1 text-sm text-[#8fa6cc]">Bucks County, Pennsylvania</p>
+          <p className="mt-1 text-sm text-[#8fa6cc]">Pennsylvania</p>
           <div className="mt-4 flex gap-2">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={iconLink}>
               <GithubIcon className="h-4 w-4" />

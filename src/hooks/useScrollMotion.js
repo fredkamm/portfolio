@@ -45,13 +45,17 @@ export default function useScrollMotion() {
     about?.style.setProperty("--word-step", wordStep.toFixed(5))
     const fanNodes = [...document.querySelectorAll("[data-fan]")]
 
+    const setSkillStatus = (done) => {
+      if (skillStatus) skillStatus.textContent = `$ npm install ./skills: ${done}/${skillCards.length} packages`
+    }
+
     const finishSkills = () => {
       skillCards.forEach((card) => {
         card.dataset.installStatus = "✓ installed"
         const readout = card.querySelector("[data-install-readout]")
         if (readout) readout.textContent = "✓ installed"
       })
-      if (skillStatus) skillStatus.textContent = "$ npm install ./skills — 6/6 packages"
+      setSkillStatus(skillCards.length)
     }
 
     if (reduced.matches) {
@@ -103,7 +107,7 @@ export default function useScrollMotion() {
       skillFiles.forEach((button) => {
         button.dataset.active = "false"
       })
-      if (skillStatus) skillStatus.textContent = "$ npm install ./skills — 0/6 packages"
+      setSkillStatus(0)
     }
 
     const playSkills = () => {
@@ -126,7 +130,7 @@ export default function useScrollMotion() {
                 if (skillsWindow?.dataset.inview !== "true") return
                 card.dataset.installStatus = "✓ installed"
                 if (readout) readout.textContent = "✓ installed"
-                if (skillStatus) skillStatus.textContent = `$ npm install ./skills — ${index + 1}/6 packages`
+                setSkillStatus(index + 1)
               }, 260),
             )
           }, index * 240),
@@ -164,6 +168,24 @@ export default function useScrollMotion() {
       return obs
     }
     const observers = [makeObserver(standard, 0.35), makeObserver(workEls, 0.25), makeObserver(contactSection ? [contactSection] : [], 0.12)].filter(Boolean)
+
+    // Stacked cards on narrow screens can be too tall to ever reach the observer threshold.
+    const tallEls = [
+      [workRow, 0.25],
+      [skillsWindow, 0.35],
+      [services, 0.35],
+    ].filter(([el]) => el)
+    const revealTall = () => {
+      const view = window.innerHeight
+      const cap = view * 0.6
+      tallEls.forEach(([el, minRatio]) => {
+        if (el.dataset.inview === "true") return
+        const rect = el.getBoundingClientRect()
+        if (rect.height * minRatio <= cap) return
+        const visible = Math.min(rect.bottom, view) - Math.max(rect.top, 0)
+        if (visible >= cap) markInview(el, true)
+      })
+    }
 
     const syncContact = () => {
       if (!contactSection) return
@@ -269,6 +291,7 @@ export default function useScrollMotion() {
       velocity += (frameDelta - velocity) * follow(14.9, dt)
       lastY = y
       releaseBelow()
+      revealTall()
       syncContact()
       const limit = maxScroll()
       root.style.setProperty("--scroll-p", (limit ? y / limit : 0).toFixed(4))
@@ -298,7 +321,7 @@ export default function useScrollMotion() {
       }
       const file = document.querySelector(`[data-tab="${active}"]`)?.textContent?.trim()
       if (title && file) {
-        const nextTitle = `fredkamm — ${file}`
+        const nextTitle = `fredkamm · ${file}`
         if (title.textContent !== nextTitle) title.textContent = nextTitle
       }
       document.querySelectorAll("[data-tab]").forEach((tab) => {

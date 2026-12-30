@@ -1,3 +1,4 @@
+import { User } from "lucide-react"
 import { reviews } from "../../data/portfolioData"
 import EditorWindow from "../ui/EditorWindow"
 
@@ -38,17 +39,10 @@ export default function Reviews() {
             </p>
             <blockquote className="flex-1 text-sm leading-relaxed text-slate-300">{review.quote}</blockquote>
             <footer data-review-person className="mt-5 flex items-center gap-3 border-t border-blue-300/10 pt-4">
-              {review.image ? (
-                <img src={review.image} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
-              ) : (
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-300/20 bg-[#0a162d] font-mono text-xs text-sky-200">
-                  {review.initials}
-                </span>
-              )}
-              <div>
-                <p className="text-sm font-medium text-white">{review.name}</p>
-                <p className="font-mono text-[11px] text-[#8fa6cc]">{review.role}</p>
-              </div>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-300/20 bg-[#0a162d] font-mono text-xs text-sky-200">
+                <User className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-sm font-medium text-white">{review.profession}</p>
             </footer>
           </EditorWindow>
         ))}

@@ -27,7 +27,7 @@ export default function Header() {
           data-ide-title
           className="hidden min-w-0 truncate text-center font-mono text-xs text-slate-400 sm:block"
         >
-          {profile.handle} — home.tsx
+          {profile.handle} · home.tsx
         </p>
         <div className="flex items-center justify-end gap-2">
           <a className={iconButton} href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">

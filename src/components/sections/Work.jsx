@@ -1,8 +1,10 @@
-import { ExternalLink, Globe } from "lucide-react"
+import { Clapperboard, ExternalLink, Globe, Sparkles } from "lucide-react"
 import { work } from "../../data/portfolioData"
 import { GithubIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
 import MediaSlot from "../ui/MediaSlot"
+
+const icons = { Clapperboard, Sparkles }
 
 function StackPills({ items, sequence = false }) {
   return (
@@ -39,7 +41,7 @@ export default function Work() {
           </h2>
         </div>
         <p className="max-w-xs text-sm text-[#8fa6cc] md:text-right">
-          Apps, 3D visuals, games, and client websites I designed and built.
+          A selection of my web, 3D, game, and automation projects.
         </p>
       </header>
 
@@ -134,7 +136,13 @@ export default function Work() {
               }
             >
               <div data-work-shot className="relative mx-3.5 mt-3.5 h-[180px] shrink-0 overflow-hidden rounded-xl">
-                <MediaSlot src={project.image} label={project.label} alt={project.title} className="h-full w-full" />
+                <MediaSlot
+                  src={project.image}
+                  label={project.label}
+                  alt={project.title}
+                  icon={icons[project.icon]}
+                  className="h-full w-full"
+                />
                 <span data-work-shimmer aria-hidden="true" />
               </div>
               <div className="flex flex-1 flex-col px-3.5 py-4">
@@ -156,7 +164,8 @@ export default function Work() {
         <p>
           <span className="text-[#5b74a0]">$ </span>
           <span className="font-medium text-slate-200">ls archive/</span>
-          <span className="text-[#6f86ad]"> — earlier projects, shown as a compact list.</span>
+          {" "}
+          <span className="ml-2 text-[#6f86ad]">earlier projects, shown as a compact list.</span>
         </p>
         <ul className="flex flex-wrap gap-2">
           {archive.map((item, index) => (

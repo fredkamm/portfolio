@@ -1,12 +1,50 @@
-import { Briefcase, Code, Gamepad2, Globe } from "lucide-react"
-import { whatIDo } from "../../data/portfolioData"
+import { useRef, useState } from "react"
+import {
+  AtSign,
+  ChartColumn,
+  Clapperboard,
+  ClipboardCheck,
+  Cloud,
+  Code,
+  Compass,
+  CreditCard,
+  Gamepad2,
+  Globe,
+  LayoutDashboard,
+  LifeBuoy,
+  MonitorSmartphone,
+  Palette,
+  PencilRuler,
+  Plug,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+} from "lucide-react"
+import { services } from "../../data/portfolioData"
 import EditorWindow from "../ui/EditorWindow"
 
 const icons = {
-  code: Code,
-  game: Gamepad2,
-  globe: Globe,
-  briefcase: Briefcase,
+  AtSign,
+  ChartColumn,
+  Clapperboard,
+  ClipboardCheck,
+  Cloud,
+  Code,
+  Compass,
+  CreditCard,
+  Gamepad2,
+  Globe,
+  LayoutDashboard,
+  LifeBuoy,
+  MonitorSmartphone,
+  Palette,
+  PencilRuler,
+  Plug,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
 }
 
 const motion = [
@@ -16,31 +54,126 @@ const motion = [
   { kind: "outer", fanX: -1 },
 ]
 
+const gridClass = "col-start-1 row-start-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+const focusClass = "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-400"
+
+function ServiceBody({ item }) {
+  const Icon = icons[item.icon]
+  return (
+    <>
+      <span className="absolute right-4 top-4 font-mono text-xs text-[#3b5686]">{item.index}</span>
+      <span className="mb-4 inline-flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-600/35 to-sky-500/20 text-sky-300">
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <p className="mb-1.5 font-mono text-xs italic text-[#5b74a0]">{item.fn}()</p>
+      <h3 className="text-[19px] font-semibold text-white">{item.title}</h3>
+      <p className="mt-2 text-[14.5px] leading-relaxed text-slate-400">{item.description}</p>
+    </>
+  )
+}
+
 export default function WhatIDo() {
+  const [active, setActive] = useState(0)
+  const tabRefs = useRef([])
+  const group = services[active]
+
+  const onKeyDown = (event) => {
+    const count = services.length
+    const targets = {
+      ArrowRight: (active + 1) % count,
+      ArrowLeft: (active - 1 + count) % count,
+      Home: 0,
+      End: count - 1,
+    }
+    const next = targets[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    setActive(next)
+    tabRefs.current[next]?.focus()
+  }
+
   return (
     <section id="do" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
       <header className="mb-6">
         <p className="font-mono text-xs">
           <span className="italic text-[#5b74a0]">// </span>
-          <span className="text-[#c084fc]">what-i-do.ts</span>
+          <span className="text-[#c084fc]">services.ts</span>
         </p>
         <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          What I <span className="text-sky-400">do</span>
+          What I can <span className="text-sky-400">build for you</span>
         </h2>
+        <p className="mt-3 text-sm text-[#8fa6cc]">
+          Software, automation, infrastructure, design, and technical support, all in one place.
+        </p>
       </header>
-      <EditorWindow data-services-window variant="services" file="what-i-do.ts" status="TypeScript">
-        <div className="md:grid md:grid-cols-[54px_1fr]">
+      <EditorWindow data-services-window variant="services" file="services.ts" status="TypeScript">
+        <div
+          role="tablist"
+          aria-label="Services"
+          onKeyDown={onKeyDown}
+          className="flex max-w-full items-stretch overflow-x-auto overflow-y-hidden overscroll-x-contain border-b border-blue-300/10 bg-[#081226]/70"
+        >
+          {services.map((tab, index) => {
+            const selected = index === active
+            return (
+              <button
+                key={tab.file}
+                ref={(node) => {
+                  tabRefs.current[index] = node
+                }}
+                type="button"
+                role="tab"
+                id={`services-tab-${tab.name}`}
+                aria-selected={selected}
+                aria-controls="services-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(index)}
+                className={`relative flex h-[44px] shrink-0 items-center whitespace-nowrap border-r border-blue-300/10 px-4 font-mono text-[12px] transition ${focusClass} ${
+                  selected ? "bg-blue-500/15 text-slate-100" : "text-slate-500 hover:text-slate-300"
+                }`}
+              >
+                {selected ? (
+                  <span
+                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-500 to-sky-400"
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span className={`mr-1.5 ${selected ? "text-sky-400" : "text-[#3b5686]"}`} aria-hidden="true">
+                  &lt;/&gt;
+                </span>
+                {tab.file}
+              </button>
+            )
+          })}
+        </div>
+        <div
+          role="tabpanel"
+          id="services-panel"
+          aria-labelledby={`services-tab-${group.name}`}
+          tabIndex={0}
+          className={`md:grid md:grid-cols-[54px_1fr] ${focusClass}`}
+        >
           <span className="hidden border-r border-blue-300/10 pr-3 pt-6 text-right font-mono text-xs leading-5 text-[#6f86ad] md:block">
             01
           </span>
           <p className="px-5 pt-6 font-mono text-[13px] leading-5 md:px-6">
-            <span className="text-[#c084fc]">export const</span> <span className="text-[#7dd3fc]">services</span>{" "}
+            <span className="text-[#c084fc]">export const</span> <span className="text-[#7dd3fc]">{group.name}</span>{" "}
             <span className="text-[#93a9cf]">= [</span>
           </p>
           <div className="hidden border-r border-blue-300/10 md:block" aria-hidden="true" />
-          <div className="my-4 grid grid-cols-1 gap-4 px-5 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
-              {whatIDo.map((item, index) => {
-                const Icon = icons[item.icon]
+          <div className="my-4 grid min-w-0 grid-cols-1 px-5 md:px-6">
+            {/* Hidden copies of every group reserve the tallest group's height on desktop. */}
+            {services.map((tab) => (
+              <div key={`size-${tab.file}`} aria-hidden="true" className={`invisible hidden md:grid ${gridClass}`}>
+                {tab.items.map((item) => (
+                  <div key={item.fn} className="relative border p-5">
+                    <ServiceBody item={item} />
+                  </div>
+                ))}
+              </div>
+            ))}
+            <div key={group.file} className={`grid ${gridClass}`}>
+              {group.items.map((item, index) => {
                 const pose = motion[index]
                 return (
                   <article
@@ -49,21 +182,16 @@ export default function WhatIDo() {
                     style={{ "--fan-x": pose.fanX, "--i": index }}
                     className="relative rounded-[14px] border border-blue-300/15 bg-blue-500/[0.05] p-5 hover:border-sky-400/40 hover:bg-blue-500/[0.09]"
                   >
-                    <span className="absolute right-4 top-4 font-mono text-xs text-[#3b5686]">{item.index}</span>
-                    <span className="mb-4 inline-flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-600/35 to-sky-500/20 text-sky-300">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <p className="mb-1.5 font-mono text-xs italic text-[#5b74a0]">{item.fn}()</p>
-                    <h3 className="text-[19px] font-semibold text-white">{item.title}</h3>
-                    <p className="mt-2 text-[14.5px] leading-relaxed text-slate-400">{item.description}</p>
+                    <ServiceBody item={item} />
                   </article>
                 )
               })}
             </div>
+          </div>
           <span className="hidden border-r border-blue-300/10 pr-3 pb-6 text-right font-mono text-xs leading-5 text-[#6f86ad] md:block">
             02
           </span>
-          <p className="px-5 pb-6 font-mono text-[13px] leading-5 text-[#93a9cf] md:px-6">];</p>
+          <p className="px-5 pb-6 font-mono text-[13px] leading-5 text-[#93a9cf]">];</p>
         </div>
       </EditorWindow>
     </section>

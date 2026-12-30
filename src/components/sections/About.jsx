@@ -2,7 +2,9 @@ import { about } from "../../data/portfolioData"
 import DeskScene from "../ui/DeskScene"
 import EditorWindow from "../ui/EditorWindow"
 
-const metaKeys = ["role", "location", "education", "certificate"]
+const metaKeys = ["role", "location"]
+const metaRow = "grid grid-cols-[80px_minmax(0,1fr)] items-start gap-y-2.5 sm:grid-cols-[96px_minmax(0,1fr)]"
+const metaValue = "col-start-2 break-words text-[#86efac]"
 
 export default function About() {
   const [firstParagraph, secondParagraph] = about.paragraphs
@@ -73,15 +75,30 @@ export default function About() {
             >
               04
             </span>
-            <div className="mt-6 space-y-2 border-t border-blue-300/10 pl-5 pt-5 font-mono text-[13px] leading-6">
+            <dl className="mt-6 min-w-0 space-y-2.5 border-t border-blue-300/10 pl-5 pt-5 font-mono text-[13px] leading-6">
               {metaKeys.map((key, index) => (
-                <p key={key} data-about-meta style={{ "--i": index }}>
-                  <span className="text-[#c084fc]">{key}</span>
-                  <span className="text-[#93a9cf]">: </span>
-                  <span className="text-[#86efac]">&quot;{about.meta[key]}&quot;</span>
-                </p>
+                <div key={key} data-about-meta style={{ "--i": index }} className={metaRow}>
+                  <dt className="text-[#c084fc]">{key}</dt>
+                  <dd className={metaValue}>{about.meta[key]}</dd>
+                </div>
               ))}
-            </div>
+              <div className={metaRow}>
+                <dt data-about-meta style={{ "--i": metaKeys.length }} className="text-[#c084fc]">
+                  education
+                </dt>
+                {about.meta.education.map((entry, index) => (
+                  <dd
+                    key={entry.title}
+                    data-about-meta
+                    style={{ "--i": metaKeys.length + index }}
+                    className={metaValue}
+                  >
+                    <span className="block">{entry.title}</span>
+                    <span className="block text-[#8fa6cc]">{entry.school}</span>
+                  </dd>
+                ))}
+              </div>
+            </dl>
           </div>
         </div>
       </EditorWindow>

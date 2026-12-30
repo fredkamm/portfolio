@@ -14,7 +14,7 @@ const source = [
   "<Socials />",
 ]
 
-const highlights = ["Full-stack web apps", "3D visuals, and video games"]
+const highlights = ["interactive 3D"]
 
 export default function Hero() {
   const [first, ...rest] = profile.name.split(" ")
@@ -160,7 +160,6 @@ export default function Hero() {
                         </span>
                         <span className="leading-tight">
                           <span className="block text-sm font-medium">{profile.location}</span>
-                          <span className="block text-[11px] text-slate-400">Pennsylvania</span>
                         </span>
                       </div>
                       <a

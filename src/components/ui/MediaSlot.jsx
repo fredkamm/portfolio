@@ -1,6 +1,6 @@
-export default function MediaSlot({ src, alt = "", label = "", className = "" }) {
+export default function MediaSlot({ src, alt = "", label = "", icon: Icon, className = "" }) {
   const frame = `relative overflow-hidden bg-well ${className}`
-  const initials = label.length > 0 && label.length <= 4 && !/[\s.]/.test(label)
+  const initials = !Icon && label.length > 0 && label.length <= 4 && !/[\s.]/.test(label)
 
   if (src) {
     return <img src={src} alt={alt || label} className={`h-full w-full object-cover ${frame}`} />
@@ -18,7 +18,12 @@ export default function MediaSlot({ src, alt = "", label = "", className = "" })
       />
       <div className="pointer-events-none absolute inset-2 rounded-md border border-sky-400/25 sm:inset-3" />
       <div className="relative px-3 text-center">
-        {initials ? (
+        {Icon ? (
+          <div className="flex flex-col items-center gap-3 px-3">
+            <Icon className="h-10 w-10 text-sky-400" strokeWidth={1.5} aria-hidden="true" />
+            <p className="font-mono text-sm text-slate-100">{alt || label}</p>
+          </div>
+        ) : initials ? (
           <p className="font-mono text-sm font-medium tracking-wide text-sky-100">{label}</p>
         ) : (
           <>

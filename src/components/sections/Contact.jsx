@@ -19,7 +19,7 @@ const inputClass =
   "mt-1.5 w-full rounded-lg border border-blue-300/15 bg-[#081226] px-3 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-sky-400/50"
 
 const cards = [
-  { label: "Location", value: "Bucks County, PA", icon: MapPin },
+  { label: "Location", value: "Pennsylvania", icon: MapPin },
   { label: "GitHub", value: "fredkamm", href: profile.github, icon: GithubIcon },
   { label: "LinkedIn", value: "Fred Kamm", href: profile.linkedin, icon: LinkedinIcon },
   { label: "Résumé", value: "Download PDF", href: profile.resume, download: true, icon: Download },
@@ -93,7 +93,7 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
       <header className="mx-auto max-w-[780px] text-center">
-        <p className="font-mono text-xs tracking-wide text-sky-400">— Contact —</p>
+        <p className="font-mono text-xs tracking-wide text-sky-400">// Contact</p>
         <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
           Have an idea?
           <span className="mt-1 block text-sky-400">Let’s talk about it.</span>

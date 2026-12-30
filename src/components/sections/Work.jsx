@@ -1,10 +1,11 @@
-import { Clapperboard, ExternalLink, Globe, Sparkles } from "lucide-react"
+import { Clapperboard, ExternalLink, Globe, MonitorPlay } from "lucide-react"
 import { work } from "../../data/portfolioData"
 import { GithubIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
 import MediaSlot from "../ui/MediaSlot"
 
-const icons = { Clapperboard, Sparkles }
+const icons = { Clapperboard, MonitorPlay }
+const featuredFooterStack = ["React", "Vite", "TypeScript", "Cloudflare Workers"]
 
 function StackPills({ items, sequence = false }) {
   return (
@@ -54,11 +55,18 @@ export default function Work() {
           status="★ featured"
           footer={
             <>
-              <span className="inline-flex items-center gap-2">
-                <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-2">
+                <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {featured.label}
               </span>
-              <span>React · Vite · TypeScript · Cloudflare Workers</span>
+              <span className="grid w-full grid-cols-[auto_auto] justify-start gap-x-6 gap-y-1.5 border-t border-blue-300/10 pt-2.5 text-[11px] max-[359px]:grid-cols-1 sm:flex sm:flex-wrap sm:gap-x-4 md:w-auto md:gap-x-1.5 md:border-0 md:pt-0 md:text-xs">
+                {featuredFooterStack.map((item, index) => (
+                  <span key={item} className="whitespace-nowrap">
+                    {item}
+                    {index < featuredFooterStack.length - 1 ? <span className="hidden md:inline"> ·</span> : null}
+                  </span>
+                ))}
+              </span>
             </>
           }
         >
@@ -165,7 +173,7 @@ export default function Work() {
           <span className="text-[#5b74a0]">$ </span>
           <span className="font-medium text-slate-200">ls archive/</span>
           {" "}
-          <span className="ml-2 text-[#6f86ad]">earlier projects, shown as a compact list.</span>
+          <span className="ml-2 text-[#6f86ad]">my earlier projects</span>
         </p>
         <ul className="flex flex-wrap gap-2">
           {archive.map((item, index) => (

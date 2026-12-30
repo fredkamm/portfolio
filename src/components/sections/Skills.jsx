@@ -1,35 +1,9 @@
 import { useState } from "react"
-import {
-  Bot,
-  Box,
-  BrickWall,
-  Bug,
-  Building2,
-  MessageSquare,
-  MonitorCog,
-  Network,
-  Radar,
-  Share2,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react"
+import { BrickWall, Network, Radar, Terminal } from "lucide-react"
 import { skills } from "../../data/portfolioData"
 import EditorWindow from "../ui/EditorWindow"
 
-const lucideIcons = {
-  Bot,
-  Box,
-  BrickWall,
-  Bug,
-  Building2,
-  MessageSquare,
-  MonitorCog,
-  Network,
-  Radar,
-  Share2,
-  ShieldCheck,
-  Terminal,
-}
+const lucideIcons = { BrickWall, Network, Radar, Terminal }
 
 function selectSkill(file) {
   document.querySelectorAll("[data-skill-file], [data-skill-card]").forEach((node) => {
@@ -51,7 +25,7 @@ function SkillLogo({ skill }) {
           <span className="text-center font-mono text-[9px] leading-tight text-sky-200">{skill.name}</span>
         ) : (
           <img
-            src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${skill.icon}.svg`}
+            src={skill.image || `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/${skill.icon}.svg`}
             alt=""
             className={`h-full w-full object-contain ${skill.light ? "brightness-0 invert" : ""}`}
             onError={() => setFailed(true)}
@@ -90,7 +64,7 @@ export default function Skills() {
               <span className="mr-1.5 text-sky-400">{"{}"}</span>
               skills.json
             </span>
-            <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-1 md:justify-end">
               <span data-skills-status>{`$ npm install ./skills: 0/${skills.length} packages`}</span>
               <span>UTF-8 · JSON</span>
             </span>

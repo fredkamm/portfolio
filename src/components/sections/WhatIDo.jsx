@@ -1,7 +1,9 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   AtSign,
   ChartColumn,
+  ChevronLeft,
+  ChevronRight,
   Clapperboard,
   ClipboardCheck,
   Cloud,
@@ -74,8 +76,48 @@ function ServiceBody({ item }) {
 
 export default function WhatIDo() {
   const [active, setActive] = useState(0)
+  const [scroll, setScroll] = useState({ left: 0, max: 0, ratio: 1 })
   const tabRefs = useRef([])
+  const listRef = useRef(null)
   const group = services[active]
+
+  const syncScroll = () => {
+    const list = listRef.current
+    if (!list) return
+    setScroll({
+      left: list.scrollLeft,
+      max: Math.max(0, list.scrollWidth - list.clientWidth),
+      ratio: list.scrollWidth ? list.clientWidth / list.scrollWidth : 1,
+    })
+  }
+
+  useEffect(() => {
+    const observer = new ResizeObserver(syncScroll)
+    observer.observe(listRef.current)
+    document.fonts?.ready.then(syncScroll)
+    return () => observer.disconnect()
+  }, [])
+
+  const selectTab = (index) => {
+    setActive(index)
+    const list = listRef.current
+    const tab = tabRefs.current[index]
+    if (!list || !tab) return
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    list.scrollTo({
+      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduce ? "auto" : "smooth",
+    })
+  }
+
+  const nudge = (direction) => {
+    const list = listRef.current
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    list?.scrollBy({ left: direction * list.clientWidth * 0.6, behavior: reduce ? "auto" : "smooth" })
+  }
+
+  const canScroll = scroll.max > 1
+  const progress = canScroll ? Math.min(1, Math.max(0, scroll.left / scroll.max)) : 0
 
   const onKeyDown = (event) => {
     const count = services.length
@@ -88,8 +130,8 @@ export default function WhatIDo() {
     const next = targets[event.key]
     if (next === undefined) return
     event.preventDefault()
-    setActive(next)
-    tabRefs.current[next]?.focus()
+    selectTab(next)
+    tabRefs.current[next]?.focus({ preventScroll: true })
   }
 
   return (
@@ -103,48 +145,85 @@ export default function WhatIDo() {
           What I can <span className="text-sky-400">build for you</span>
         </h2>
         <p className="mt-3 text-sm text-[#8fa6cc]">
-          Software, automation, infrastructure, design, and technical support, all in one place.
+          The software, infrastructure, and design work I do.
         </p>
       </header>
       <EditorWindow data-services-window variant="services" file="services.ts" status="TypeScript">
-        <div
-          role="tablist"
-          aria-label="Services"
-          onKeyDown={onKeyDown}
-          className="flex max-w-full items-stretch overflow-x-auto overflow-y-hidden overscroll-x-contain border-b border-blue-300/10 bg-[#081226]/70"
-        >
-          {services.map((tab, index) => {
-            const selected = index === active
-            return (
-              <button
-                key={tab.file}
-                ref={(node) => {
-                  tabRefs.current[index] = node
-                }}
-                type="button"
-                role="tab"
-                id={`services-tab-${tab.name}`}
-                aria-selected={selected}
-                aria-controls="services-panel"
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(index)}
-                className={`relative flex h-[44px] shrink-0 items-center whitespace-nowrap border-r border-blue-300/10 px-4 font-mono text-[12px] transition ${focusClass} ${
-                  selected ? "bg-blue-500/15 text-slate-100" : "text-slate-500 hover:text-slate-300"
-                }`}
-              >
-                {selected ? (
-                  <span
-                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-500 to-sky-400"
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <span className={`mr-1.5 ${selected ? "text-sky-400" : "text-[#3b5686]"}`} aria-hidden="true">
-                  &lt;/&gt;
-                </span>
-                {tab.file}
-              </button>
-            )
-          })}
+        <div className="relative border-b border-blue-300/10 bg-[#081226]/70">
+          <div
+            ref={listRef}
+            role="tablist"
+            aria-label="Services"
+            data-scroll-x
+            onKeyDown={onKeyDown}
+            onScroll={syncScroll}
+            className="no-scrollbar relative flex max-w-full items-stretch overflow-x-auto overflow-y-hidden overscroll-x-contain"
+          >
+            {services.map((tab, index) => {
+              const selected = index === active
+              return (
+                <button
+                  key={tab.file}
+                  ref={(node) => {
+                    tabRefs.current[index] = node
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`services-tab-${tab.name}`}
+                  aria-selected={selected}
+                  aria-controls="services-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => selectTab(index)}
+                  className={`relative flex h-[44px] shrink-0 items-center whitespace-nowrap border-r border-blue-300/10 px-4 font-mono text-[12px] transition ${focusClass} ${
+                    selected ? "bg-blue-500/15 text-slate-100" : "text-slate-500 hover:text-slate-300"
+                  }`}
+                >
+                  {selected ? (
+                    <span
+                      className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-500 to-sky-400"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className={`mr-1.5 ${selected ? "text-sky-400" : "text-[#3b5686]"}`} aria-hidden="true">
+                    &lt;/&gt;
+                  </span>
+                  {tab.file}
+                </button>
+              )
+            })}
+          </div>
+          {canScroll ? (
+            <>
+              {scroll.left > 1 ? (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onClick={() => nudge(-1)}
+                  className="absolute inset-y-0 left-0 flex w-12 items-center bg-gradient-to-r from-[#081226] via-[#081226]/90 to-transparent pl-2 text-sky-400"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+              ) : null}
+              {scroll.left < scroll.max - 1 ? (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onClick={() => nudge(1)}
+                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-end bg-gradient-to-l from-[#081226] via-[#081226]/90 to-transparent pr-2 text-sky-400"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              ) : null}
+              <span className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5" aria-hidden="true">
+                <span
+                  className="absolute inset-y-0 rounded-full bg-sky-400/40"
+                  style={{ width: `${scroll.ratio * 100}%`, left: `${progress * (1 - scroll.ratio) * 100}%` }}
+                />
+              </span>
+            </>
+          ) : null}
         </div>
         <div
           role="tabpanel"

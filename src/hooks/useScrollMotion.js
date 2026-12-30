@@ -217,6 +217,7 @@ export default function useScrollMotion() {
       if (reduced.matches || !fine.matches || event.ctrlKey) return
       const field = event.target.closest?.("textarea, input, select")
       if (field) return
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY) && event.target.closest?.("[data-scroll-x]")) return
       event.preventDefault()
       let delta = event.deltaY
       if (event.deltaMode === 1) delta *= 16

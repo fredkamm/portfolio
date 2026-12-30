@@ -5,6 +5,8 @@ import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 
 const iconButton =
   "inline-flex h-8 w-8 items-center justify-center rounded-md border border-blue-300/20 bg-[#0d1b34]/90 text-slate-200 transition hover:border-sky-400/50"
+const menuLink =
+  "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-blue-300/20 bg-[#0d1b34]/90 px-2.5 py-2.5 text-xs text-slate-200 transition hover:border-sky-400/50"
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -29,21 +31,23 @@ export default function Header() {
         >
           {profile.handle} · home.tsx
         </p>
-        <div className="flex items-center justify-end gap-2">
-          <a className={iconButton} href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <GithubIcon />
-          </a>
-          <a className={iconButton} href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <LinkedinIcon />
-          </a>
-          <a
-            href={profile.resume}
-            download
-            className="inline-flex items-center gap-1.5 rounded-md border border-blue-300/20 bg-[#0d1b34]/90 px-2.5 py-1.5 text-xs text-slate-100 transition hover:border-sky-400/50"
-          >
-            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-            Résumé
-          </a>
+        <div className="col-start-3 flex items-center justify-end gap-2">
+          <div className="hidden items-center gap-2 md:flex">
+            <a className={iconButton} href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GithubIcon />
+            </a>
+            <a className={iconButton} href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <LinkedinIcon />
+            </a>
+            <a
+              href={profile.resume}
+              download
+              className="inline-flex items-center gap-1.5 rounded-md border border-blue-300/20 bg-[#0d1b34]/90 px-2.5 py-1.5 text-xs text-slate-100 transition hover:border-sky-400/50"
+            >
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+              Résumé
+            </a>
+          </div>
           <button
             type="button"
             className={`${iconButton} md:hidden`}
@@ -90,6 +94,32 @@ export default function Header() {
                   {tab.file}
                 </a>
               ))}
+              <div className="mt-1 flex flex-wrap gap-2 border-t border-blue-300/10 pb-1 pt-3">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                  className={menuLink}
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  GitHub
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                  className={menuLink}
+                >
+                  <LinkedinIcon className="h-4 w-4" />
+                  LinkedIn
+                </a>
+                <a href={profile.resume} download onClick={() => setOpen(false)} className={menuLink}>
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                  Résumé
+                </a>
+              </div>
             </nav>
           ) : null}
         </div>

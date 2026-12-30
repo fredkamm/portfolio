@@ -27,9 +27,6 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 pb-8 pt-14 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
         <div>
           <p className="font-['Alex_Brush'] text-[28px] leading-none text-slate-100">Fred Kamm</p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
-            Web applications, automation, cloud systems, and interactive 3D, designed and built from start to finish.
-          </p>
           <p className="mt-3 max-w-[16rem] font-mono text-[11.5px] leading-relaxed text-sky-300/65 text-balance">
             {profile.role}
           </p>

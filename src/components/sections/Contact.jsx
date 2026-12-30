@@ -4,6 +4,9 @@ import { contact, profile } from "../../data/portfolioData"
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
 
+const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent
+const sendKey = /mac|iphone|ipad|ipod/i.test(platform) ? "⌘" : "Ctrl"
+
 const empty = { name: "", email: "", subject: "", message: "" }
 
 function validate(values) {
@@ -238,7 +241,7 @@ export default function Contact() {
                   )}
                   {status === "loading" ? "Sending..." : "Send message"}
                 </button>
-                <p className="font-mono text-[11px] text-[#6f86ad]">⌘ + Enter to send</p>
+                <p className="font-mono text-[11px] text-[#6f86ad]">{sendKey} + Enter to send</p>
               </div>
             </div>
           </form>

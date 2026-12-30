@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, MapPin, Radio } from "lucide-react"
+import { ArrowRight, Mail, MapPin } from "lucide-react"
 import { profile, stackMarquee } from "../../data/portfolioData"
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
 import EditorWindow from "../ui/EditorWindow"
@@ -153,7 +153,7 @@ export default function Hero() {
                       </div>
                       <div
                         data-chip="loc"
-                        className="absolute left-3 top-3 z-10 flex max-w-[16rem] items-center gap-2.5 rounded-xl border border-blue-300/20 bg-[#081226]/85 px-3.5 py-2.5 text-slate-100 shadow-editor backdrop-blur-md"
+                        className="absolute bottom-3 right-3 z-10 flex max-w-[16rem] items-center gap-2.5 rounded-xl border border-blue-300/20 bg-[#081226]/85 px-3.5 py-2.5 text-slate-100 shadow-editor backdrop-blur-md"
                       >
                         <span className="inline-flex rounded-lg bg-blue-500/20 p-2 text-sky-400">
                           <MapPin className="h-4 w-4" aria-hidden="true" />
@@ -162,21 +162,6 @@ export default function Hero() {
                           <span className="block text-sm font-medium">{profile.location}</span>
                         </span>
                       </div>
-                      <a
-                        data-chip="live"
-                        href="https://fantasystatnerds.com"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="absolute bottom-3 right-3 z-10 flex max-w-[18rem] items-center gap-2.5 rounded-xl border border-blue-300/20 bg-[#081226]/85 px-3.5 py-2.5 text-slate-100 shadow-editor backdrop-blur-md transition hover:border-sky-400/40"
-                      >
-                        <span className="inline-flex rounded-lg bg-blue-500/20 p-2 text-sky-400">
-                          <Radio className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span className="leading-tight">
-                          <span className="block text-sm font-medium">Fantasy Stat Nerds</span>
-                          <span className="block text-[11px] text-slate-400">Live at fantasystatnerds.com</span>
-                        </span>
-                      </a>
                     </div>
                   </div>
                 </div>

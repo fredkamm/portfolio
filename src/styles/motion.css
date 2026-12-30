@@ -130,16 +130,7 @@ html[data-hero-open="true"] [data-compile-out] {
   animation: chip-float 5.6s ease-in-out infinite;
 }
 
-[data-chip="live"] {
-  animation-delay: -2.2s;
-}
-
 [data-chip="loc"] {
-  opacity: var(--hero-p);
-  transform: translate3d(calc((1 - var(--hero-p)) * -26px), calc((1 - var(--hero-p)) * -16px), 0);
-}
-
-[data-chip="live"] {
   opacity: var(--hero-p);
   transform: translate3d(calc((1 - var(--hero-p)) * 26px), calc((1 - var(--hero-p)) * 18px), 0);
 }

@@ -15,7 +15,6 @@ export default function Reviews() {
             What other <span className="text-sky-400">people say</span>
           </h2>
         </div>
-        <p className="text-sm text-[#8fa6cc]">What people have said about working with me.</p>
       </header>
       <div data-review-grid className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
         {reviews.map((review, index) => (

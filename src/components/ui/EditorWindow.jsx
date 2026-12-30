@@ -48,22 +48,24 @@ export default function EditorWindow({
         </span>
         {chrome || compact ? (
           <>
-            <span className="inline-flex items-center rounded-[9px] border border-blue-300/20 bg-blue-500/15 px-2.5 py-1 font-mono text-[11px] text-slate-100">
-              <span className="mr-1.5 text-sky-400">{mark}</span>
-              {file}
+            <span className="inline-flex min-w-0 items-center whitespace-nowrap rounded-[9px] border border-blue-300/20 bg-blue-500/15 px-2.5 py-1 font-mono text-[11px] text-slate-100">
+              <span className="mr-1.5 shrink-0 text-sky-400">{mark}</span>
+              <span className="truncate">{file}</span>
             </span>
-            {secondary ? <span className="font-mono text-[11px] text-[#6f86ad]">{secondary}</span> : null}
+            {secondary ? (
+              <span className="hidden whitespace-nowrap font-mono text-[11px] text-[#6f86ad] sm:inline">{secondary}</span>
+            ) : null}
             {compact ? null : (
-              <span className="ml-auto inline-flex items-center gap-2 font-mono text-[11px] text-slate-300">
+              <span className="ml-auto inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[11px] text-slate-300">
                 <span
                   data-ready-dot={contact ? "" : undefined}
-                  className={`h-2 w-2 rounded-full ${
+                  className={`h-2 w-2 shrink-0 rounded-full ${
                     featured
                       ? "bg-[#38bdf8] shadow-[0_0_0_4px_rgba(56,189,248,0.22)]"
                       : "bg-[#28c840] shadow-[0_0_0_3px_rgba(40,200,64,0.28)]"
                   }`}
                 />
-                {status}
+                {featured ? <span className="max-sm:sr-only">{status}</span> : status}
               </span>
             )}
           </>
@@ -88,8 +90,10 @@ export default function EditorWindow({
       <div className={`${review ? "flex min-h-0 flex-1 flex-col" : ""} ${bodyClassName}`}>{children}</div>
       {footer ? (
         <footer
-          className={`mt-auto flex shrink-0 items-center justify-between border-t border-blue-300/10 bg-[#081226]/90 font-mono text-[#6f86ad] ${
-            compact ? "px-3.5 py-2 text-[11.5px]" : "px-4 py-2.5 text-xs"
+          className={`mt-auto flex shrink-0 justify-between border-t border-blue-300/10 bg-[#081226]/90 font-mono text-[#6f86ad] ${
+            compact
+              ? "flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2 text-[11.5px]"
+              : "flex-col items-start gap-2 px-4 py-3 text-xs md:flex-row md:items-center md:gap-4 md:py-2.5"
           }`}
         >
           {footer}

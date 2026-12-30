@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Check, Copy, Download, LoaderCircle, Mail, MapPin, Send } from "lucide-react"
 import { contact, profile } from "../../data/portfolioData"
 import { GithubIcon, LinkedinIcon } from "../ui/BrandIcons"
@@ -6,6 +6,27 @@ import EditorWindow from "../ui/EditorWindow"
 
 const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent
 const sendKey = /mac|iphone|ipad|ipod/i.test(platform) ? "⌘" : "Ctrl"
+
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+const TURNSTILE_WIDTH = 300
+let turnstileLoading = null
+
+function loadTurnstile() {
+  if (window.turnstile) return Promise.resolve(window.turnstile)
+  if (turnstileLoading) return turnstileLoading
+  turnstileLoading = new Promise((resolve, reject) => {
+    let script = document.querySelector(`script[src="${TURNSTILE_SRC}"]`)
+    if (!script) {
+      script = document.createElement("script")
+      script.src = TURNSTILE_SRC
+      script.async = true
+      document.head.appendChild(script)
+    }
+    script.addEventListener("load", () => (window.turnstile ? resolve(window.turnstile) : reject()))
+    script.addEventListener("error", () => reject())
+  })
+  return turnstileLoading
+}
 
 const empty = { name: "", email: "", subject: "", message: "" }
 
@@ -34,6 +55,61 @@ export default function Contact() {
   const [status, setStatus] = useState("idle")
   const [banner, setBanner] = useState("")
   const [copied, setCopied] = useState(false)
+  const [token, setToken] = useState("")
+  const [checkFailed, setCheckFailed] = useState(false)
+  const [checkScale, setCheckScale] = useState(1)
+  const checkFrameRef = useRef(null)
+  const checkRef = useRef(null)
+  const widgetRef = useRef(null)
+  const sendingRef = useRef(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const clearToken = () => setToken("")
+    const fail = () => {
+      if (cancelled) return
+      setToken("")
+      setCheckFailed(true)
+    }
+
+    loadTurnstile()
+      .then((turnstile) => {
+        if (cancelled || !checkRef.current) return
+        widgetRef.current = turnstile.render(checkRef.current, {
+          sitekey: contact.turnstileSiteKey,
+          theme: "dark",
+          size: "flexible",
+          action: "contact",
+          callback: (value) => {
+            setToken(value)
+            setCheckFailed(false)
+          },
+          "expired-callback": clearToken,
+          "timeout-callback": clearToken,
+          "error-callback": fail,
+        })
+      })
+      .catch(fail)
+
+    return () => {
+      cancelled = true
+      if (widgetRef.current != null) {
+        window.turnstile?.remove(widgetRef.current)
+        widgetRef.current = null
+      }
+      setToken("")
+    }
+  }, [])
+
+  // Turnstile's flexible widget is at least 300px wide, so shrink it to fit narrow screens.
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect
+      if (width > 0) setCheckScale(Math.min(1, width / TURNSTILE_WIDTH))
+    })
+    observer.observe(checkFrameRef.current)
+    return () => observer.disconnect()
+  }, [])
 
   function update(key, value) {
     setValues((current) => ({ ...current, [key]: value }))
@@ -56,6 +132,7 @@ export default function Contact() {
 
   async function onSubmit(event) {
     event.preventDefault()
+    if (sendingRef.current) return
     const nextErrors = validate(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) {
@@ -68,13 +145,23 @@ export default function Contact() {
       setBanner(`Form endpoint is not set. Email ${profile.email} instead.`)
       return
     }
+    if (!token) {
+      setStatus("error")
+      setBanner(
+        checkFailed
+          ? `The security check couldn't load. Email ${profile.email} instead.`
+          : "Please wait for the security check to finish, then try again.",
+      )
+      return
+    }
+    sendingRef.current = true
     setStatus("loading")
     setBanner("")
     try {
       const response = await fetch(contact.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, "cf-turnstile-response": token }),
       })
       if (!response.ok) throw new Error("Request failed")
       setStatus("success")
@@ -83,6 +170,10 @@ export default function Contact() {
     } catch {
       setStatus("error")
       setBanner(`Couldn't send that. Email ${profile.email} instead.`)
+    } finally {
+      sendingRef.current = false
+      setToken("")
+      if (widgetRef.current != null) window.turnstile?.reset(widgetRef.current)
     }
   }
 
@@ -228,6 +319,12 @@ export default function Contact() {
                   {banner}
                 </p>
               ) : null}
+              <div ref={checkFrameRef} className="mb-3 w-full max-w-[300px] [contain:inline-size]">
+                <div
+                  ref={checkRef}
+                  style={checkScale < 1 ? { width: TURNSTILE_WIDTH, zoom: checkScale } : undefined}
+                />
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"

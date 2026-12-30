@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import "@google/model-viewer"
+import useModelFallback from "../../hooks/useModelFallback"
 
 const MODEL_SRC = "/fred-avatar.glb"
 const POSTER_SRC = "/fred-avatar-poster.png"
@@ -18,6 +19,7 @@ export default function HeroAvatar() {
   const [modelReady, setModelReady] = useState(false)
   const [entranceDone, setEntranceDone] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const { failed, showPoster } = useModelFallback(viewerRef, !reducedMotion)
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -173,31 +175,40 @@ export default function HeroAvatar() {
   }
 
   return (
-    <model-viewer
-      ref={viewerRef}
-      src={MODEL_SRC}
-      alt="Fred Kamm 3D avatar"
-      camera-controls
-      disable-zoom
-      disable-pan
-      touch-action="pan-y"
-      interaction-prompt="none"
-      environment-image="neutral"
-      shadow-intensity="0.4"
-      exposure="1.05"
-      camera-orbit="10deg 82deg 2.28m"
-      camera-target="0m 1.34m 0m"
-      min-camera-orbit="-16deg 82deg 2.28m"
-      max-camera-orbit="32deg 82deg 2.28m"
-      field-of-view="26deg"
-      interpolation-decay="120"
-      className={`h-full w-full transition-opacity duration-300 ${revealed ? "opacity-100" : "opacity-0"}`}
-      style={{
-        width: "100%",
-        height: "100%",
-        background: "transparent",
-        "--poster-color": "transparent",
-      }}
-    />
+    <>
+      {showPoster ? (
+        <img
+          src={POSTER_SRC}
+          alt="Fred Kamm"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+      ) : null}
+      <model-viewer
+        ref={viewerRef}
+        src={MODEL_SRC}
+        alt="Fred Kamm 3D avatar"
+        camera-controls
+        disable-zoom
+        disable-pan
+        touch-action="pan-y"
+        interaction-prompt="none"
+        environment-image="neutral"
+        shadow-intensity="0.4"
+        exposure="1.05"
+        camera-orbit="10deg 82deg 2.28m"
+        camera-target="0m 1.34m 0m"
+        min-camera-orbit="-16deg 82deg 2.28m"
+        max-camera-orbit="32deg 82deg 2.28m"
+        field-of-view="26deg"
+        interpolation-decay="120"
+        className={`h-full w-full transition-opacity duration-300 ${revealed && !failed ? "opacity-100" : "opacity-0"}`}
+        style={{
+          width: "100%",
+          height: "100%",
+          background: "transparent",
+          "--poster-color": "transparent",
+        }}
+      />
+    </>
   )
 }

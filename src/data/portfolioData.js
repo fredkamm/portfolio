@@ -7,15 +7,11 @@ export const profile = {
   site: "https://fredkamm.com",
   siteLabel: "fredkamm.com",
   github: "https://github.com/fredkamm",
-  githubLabel: "github.com/fredkamm",
   linkedin: "https://www.linkedin.com/in/fred-kamm",
-  linkedinLabel: "linkedin.com/in/fred-kamm",
   resume: "/resume.pdf",
-  portrait: "",
   portraitLabel: "fred-avatar.glb",
   headline: "Software, systems, and interactive 3D.",
   lead: "I design and build web applications, business automations, cloud infrastructure, and real-time 3D experiences, and I support them after launch.",
-  bio: "Developer in Pennsylvania, building web applications, automations, cloud systems, and interactive 3D.",
 }
 
 export const navTabs = [
@@ -46,7 +42,6 @@ export const stackMarquee = [
 export const about = {
   file: "about.md",
   sceneLabel: "vibe-coding.glb",
-  title: "Hi, I'm Fred Kamm",
   paragraphs: [
     "I build web apps, work on databases and data migrations, and make games and 3D scenes. I also handle backups and disaster recovery.",
     "I use AI throughout a project, including planning, prototyping, coding, and testing. It helps me work faster, and I'm still responsible for the design and the final product. My business management background helps me decide what a project actually needs.",
@@ -297,7 +292,6 @@ export const work = {
       stack: ["FFmpeg", "PowerShell"],
     },
   ],
-  archive: ["anime-list", "anime-blog", "chat-app-react", "bookShop", "cleaners_page"],
 }
 
 export const skills = [
@@ -422,6 +416,5 @@ export const reviews = [
 ]
 
 export const contact = {
-  heading: "Have an idea? Let's talk about it.",
   formEndpoint: "https://getform.io/f/7676c069-e04f-4b7d-957f-93f542a8679b",
 }

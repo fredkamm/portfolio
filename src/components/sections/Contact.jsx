@@ -241,7 +241,7 @@ export default function Contact() {
                   )}
                   {status === "loading" ? "Sending..." : "Send message"}
                 </button>
-                <p className="font-mono text-[11px] text-[#6f86ad]">{sendKey} + Enter to send</p>
+                <p className="hidden font-mono text-[11px] text-[#6f86ad] md:block">{sendKey} + Enter to send</p>
               </div>
             </div>
           </form>

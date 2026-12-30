@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import "@google/model-viewer"
+import useModelFallback from "../../hooks/useModelFallback"
 
 const MODEL_SRC = "/fred-desk.glb"
 const POSTER_SRC = "/fred-desk-poster.webp"
@@ -36,6 +37,8 @@ export default function DeskScene() {
   const [ready, setReady] = useState(false)
   const [idle, setIdle] = useState(false)
   const [view, setView] = useState(() => framing(480, 600))
+  const { failed, showPoster } = useModelFallback(viewerRef, near && !reducedMotion)
+  const shown = ready && !failed
 
   useEffect(() => {
     const media = window.matchMedia(REDUCED_QUERY)
@@ -188,11 +191,14 @@ export default function DeskScene() {
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`}
         style={{
           background: `radial-gradient(circle at 20% ${view.glowY.toFixed(1)}%, rgba(59, 130, 246, 0.28), rgba(59, 130, 246, 0.08) 22%, transparent 42%)`,
         }}
       />
+      {showPoster ? (
+        <img src={POSTER_SRC} alt={ALT} className="pointer-events-none absolute inset-0 h-full w-full object-contain" />
+      ) : null}
       {near ? (
         <model-viewer
           ref={viewerRef}
@@ -213,7 +219,7 @@ export default function DeskScene() {
           field-of-view="1deg"
           max-field-of-view="1deg"
           min-field-of-view={view.fov}
-          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`}
           style={{
             width: "100%",
             height: "100%",

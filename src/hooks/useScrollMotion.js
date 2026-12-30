@@ -88,9 +88,8 @@ export default function useScrollMotion() {
     let pointer = { inside: false, tx: 0, ty: 0, x: 0, y: 0 }
     const reviewGrid = document.querySelector("[data-review-grid]")
     const contactSection = document.getElementById("contact")
-    const archiveBar = document.querySelector("[data-work-archive]")
     const standard = [about, services, skillsWindow, reviewGrid].filter(Boolean)
-    const workEls = [workFeatured, workRow, archiveBar].filter(Boolean)
+    const workEls = [workFeatured, workRow].filter(Boolean)
     const watched = [...standard, ...workEls, contactSection].filter(Boolean)
     let skillTimers = []
     let raf = 0

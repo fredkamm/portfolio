@@ -27,7 +27,7 @@ function StackPills({ items, sequence = false }) {
 }
 
 export default function Work() {
-  const { featured, projects, archive } = work
+  const { featured, projects } = work
 
   return (
     <section id="work" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
@@ -161,30 +161,6 @@ export default function Work() {
             </EditorWindow>
           ))}
         </div>
-      </div>
-
-      <div
-        data-work-archive
-        className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-blue-300/15 bg-[#081226]/90 px-5 py-3.5 font-mono text-xs"
-      >
-        <p>
-          <span className="text-[#5b74a0]">$ </span>
-          <span className="font-medium text-slate-200">ls archive/</span>
-          {" "}
-          <span className="ml-2 text-[#6f86ad]">my earlier projects</span>
-        </p>
-        <ul className="flex flex-wrap gap-2">
-          {archive.map((item, index) => (
-            <li
-              key={item}
-              data-archive-pill
-              style={{ "--i": index }}
-              className="rounded-md border border-blue-300/15 bg-blue-500/[0.06] px-2.5 py-1 text-[#9fb6dc]"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

@@ -31,17 +31,15 @@ export default function Work() {
 
   return (
     <section id="work" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
-      <header className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="font-mono text-xs">
-            <span className="italic text-[#5b74a0]">// </span>
-            <span className="text-[#c084fc]">&lt;SelectedWork /&gt;</span>
-          </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Selected <span className="text-sky-400">work</span>
-          </h2>
-        </div>
-        <p className="max-w-xs text-sm text-[#8fa6cc] md:text-right">
+      <header className="mb-6">
+        <p className="font-mono text-xs">
+          <span className="italic text-[#5b74a0]">// </span>
+          <span className="text-[#c084fc]">&lt;SelectedWork /&gt;</span>
+        </p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          Selected <span className="text-sky-400">work</span>
+        </h2>
+        <p className="mt-3 text-sm text-[#8fa6cc]">
           A selection of my web, 3D, game, and automation projects.
         </p>
       </header>

@@ -40,17 +40,15 @@ function SkillLogo({ skill }) {
 export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
-      <header className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="font-mono text-xs">
-            <span className="italic text-[#5b74a0]">// </span>
-            <span className="text-[#c084fc]">skills.json</span>
-          </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Skills & <span className="text-sky-400">technologies</span>
-          </h2>
-        </div>
-        <p className="text-sm text-[#8fa6cc]">The languages, platforms, and tools I work with.</p>
+      <header className="mb-6">
+        <p className="font-mono text-xs">
+          <span className="italic text-[#5b74a0]">// </span>
+          <span className="text-[#c084fc]">skills.json</span>
+        </p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          Skills & <span className="text-sky-400">technologies</span>
+        </h2>
+        <p className="mt-3 text-sm text-[#8fa6cc]">The languages, platforms, and tools I work with.</p>
       </header>
       <EditorWindow
         data-skills-window

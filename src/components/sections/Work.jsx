@@ -81,7 +81,14 @@ export default function Work() {
                 <span className="truncate text-center font-mono text-xs text-[#8fa6cc]">{featured.label}</span>
                 <span aria-hidden="true" />
               </div>
-              <MediaSlot src={featured.image} label={featured.label} alt={featured.title} className="min-h-[300px]" />
+              <div className="relative h-[300px] overflow-hidden">
+                <MediaSlot
+                  src={featured.image}
+                  label={featured.label}
+                  alt={featured.title}
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
             <div>
               <p data-work-block style={{ "--i": 0 }} className="font-mono text-[13.5px]">

@@ -255,7 +255,7 @@ export const work = {
     file: "fantasy-stat-nerds.tsx",
     title: "Fantasy Stat Nerds",
     label: "fantasystatnerds.com",
-    image: "",
+    image: "/FSN.webp",
     live: "https://fantasystatnerds.com",
     source: "https://github.com/fredkamm/fantasy-stat-nerds",
     description:

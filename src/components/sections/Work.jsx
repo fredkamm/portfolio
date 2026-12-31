@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Clapperboard, ExternalLink, Globe, MonitorPlay } from "lucide-react"
 import { work } from "../../data/portfolioData"
 import { GithubIcon } from "../ui/BrandIcons"
@@ -28,6 +29,8 @@ function StackPills({ items, sequence = false }) {
 
 export default function Work() {
   const { featured, projects } = work
+  const [featuredPlaying, setFeaturedPlaying] = useState(false)
+  const [hovered, setHovered] = useState("")
 
   return (
     <section id="work" className="mx-auto max-w-[1200px] px-6 py-16 md:px-10">
@@ -69,7 +72,12 @@ export default function Work() {
           }
         >
           <div className="grid grid-cols-1 items-center gap-8 p-6 lg:grid-cols-[1.08fr_0.92fr] lg:p-7">
-            <div data-work-preview className="relative overflow-hidden rounded-xl border border-blue-300/15 bg-[#081226]">
+            <div
+              data-work-preview
+              className="relative overflow-hidden rounded-xl border border-blue-300/15 bg-[#081226]"
+              onMouseEnter={() => setFeaturedPlaying(true)}
+              onMouseLeave={() => setFeaturedPlaying(false)}
+            >
               <span data-glare aria-hidden="true" />
               <span data-work-scan aria-hidden="true" />
               <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-blue-300/10 px-3 py-2.5">
@@ -86,6 +94,8 @@ export default function Work() {
                   src={featured.image}
                   label={featured.label}
                   alt={featured.title}
+                  video={featured.video}
+                  playing={featuredPlaying}
                   className="object-cover object-center"
                 />
               </div>
@@ -148,12 +158,19 @@ export default function Work() {
                 </>
               }
             >
-              <div data-work-shot className="relative mx-3.5 mt-3.5 h-[180px] shrink-0 overflow-hidden rounded-xl">
+              <div
+                data-work-shot
+                className="relative mx-3.5 mt-3.5 h-[180px] shrink-0 overflow-hidden rounded-xl"
+                onMouseEnter={() => setHovered(project.file)}
+                onMouseLeave={() => setHovered("")}
+              >
                 <MediaSlot
                   src={project.image}
                   label={project.label}
                   alt={project.title}
                   icon={icons[project.icon]}
+                  video={project.video}
+                  playing={hovered === project.file}
                   className="h-full w-full"
                 />
                 <span data-work-shimmer aria-hidden="true" />

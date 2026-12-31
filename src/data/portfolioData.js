@@ -255,7 +255,8 @@ export const work = {
     file: "fantasy-stat-nerds.tsx",
     title: "Fantasy Stat Nerds",
     label: "fantasystatnerds.com",
-    image: "/images/projects/fantasy-stat-nerds.webp",
+    image: "/images/projects/fantasy-stat-nerds-poster.webp",
+    video: "/videos/fantasy-stat-nerds.mp4",
     live: "https://fantasystatnerds.com",
     source: "https://github.com/fredkamm/fantasy-stat-nerds",
     description:
@@ -278,6 +279,9 @@ export const work = {
       title: "3D Screensavers",
       status: "in-development",
       icon: "MonitorPlay",
+      label: "screensavers.webp",
+      image: "/images/projects/screensavers.webp",
+      video: "/videos/screensavers.mp4",
       description:
         "3D desktop screensavers with slow-moving scenes, soft lighting, and loops that repeat without a visible cut.",
       stack: ["3D", "Real-time"],

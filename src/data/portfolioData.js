@@ -11,7 +11,7 @@ export const profile = {
   resume: "/resume.pdf",
   portraitLabel: "fred-avatar.glb",
   headline: "Software, systems, and interactive 3D.",
-  lead: "I design and build web applications, business automations, cloud infrastructure, and real-time 3D experiences, and I support them after launch.",
+  lead: "I design and build web applications, business automations, cloud infrastructure, and real-time 3D experiences.",
 }
 
 export const navTabs = [

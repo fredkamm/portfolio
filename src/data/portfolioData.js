@@ -43,8 +43,8 @@ export const about = {
   file: "about.md",
   sceneLabel: "vibe-coding.glb",
   paragraphs: [
-    "I build web apps, work on databases and data migrations, and make games and 3D scenes. I also handle backups and disaster recovery.",
-    "I use AI throughout a project, including planning, prototyping, coding, and testing. It helps me work faster, and I'm still responsible for the design and the final product. My business management background helps me decide what a project actually needs.",
+    "I like building things people actually use. Most of my work is web apps, the databases behind them, and moving data from one system to another without anything breaking. I also build games and interactive 3D scenes in Unreal Engine and Blender.",
+    "I use AI tools every day to plan, prototype, and write code faster, but I review everything myself and make sure it works before it ships. I like working directly with the people who'll use what I build, figuring out what they need, and keeping it running after launch.",
   ],
   meta: {
     role: "Developer · Web, Automation, Systems & 3D",

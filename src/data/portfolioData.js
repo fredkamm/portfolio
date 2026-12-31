@@ -255,7 +255,7 @@ export const work = {
     file: "fantasy-stat-nerds.tsx",
     title: "Fantasy Stat Nerds",
     label: "fantasystatnerds.com",
-    image: "/FSN.webp",
+    image: "/images/projects/fantasy-stat-nerds.webp",
     live: "https://fantasystatnerds.com",
     source: "https://github.com/fredkamm/fantasy-stat-nerds",
     description:
@@ -267,8 +267,8 @@ export const work = {
       file: "unreal-engine-5.tsx",
       title: "Unreal Engine 5 Game",
       status: "in-development",
-      label: "unreal_engine_game.webp",
-      image: "/unreal_engine_game.webp",
+      label: "unreal-engine-game.webp",
+      image: "/images/projects/unreal-engine-game.webp",
       description:
         "A sports game I'm making in Unreal Engine 5, with custom environments and gameplay built in Blueprints.",
       stack: ["Unreal Engine 5", "Blueprints"],

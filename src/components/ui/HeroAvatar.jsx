@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import "@google/model-viewer"
 import useModelFallback from "../../hooks/useModelFallback"
 
-const MODEL_SRC = "/fred-avatar.glb"
-const POSTER_SRC = "/fred-avatar-poster.png"
+const MODEL_SRC = "/models/fred-avatar.glb"
+const POSTER_SRC = "/images/posters/fred-avatar-poster.png"
 
 function heroEntranceDone() {
   return document.documentElement.dataset.heroOpen === "true"

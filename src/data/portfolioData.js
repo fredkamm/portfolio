@@ -84,7 +84,7 @@ export const services = [
         icon: "MonitorSmartphone",
         title: "Desktop, Mobile & Browser Tools",
         description:
-          "Windows utilities, mobile-friendly apps that can be installed, browser extensions, and chatbots.",
+          "Windows utilities, installable mobile apps, browser extensions, and chatbots.",
       },
       {
         index: "04",
@@ -114,7 +114,7 @@ export const services = [
         icon: "Plug",
         title: "APIs & Integrations",
         description:
-          "CRMs, calendars, notifications, single sign-on, and live data feeds connected so information moves automatically.",
+          "CRMs, calendars, notifications, single sign-on, and live data feeds, connected so systems stay in sync without manual entry.",
       },
       {
         index: "07",
@@ -160,7 +160,7 @@ export const services = [
         icon: "AtSign",
         title: "Email & Domains",
         description:
-          "Professional email, domain transfers, DNS, mailbox moves, and spoofing and spam protection.",
+          "Business email, domain transfers, DNS, mailbox moves, and protection against spam and spoofed email.",
       },
       {
         index: "12",
@@ -168,7 +168,7 @@ export const services = [
         icon: "LifeBuoy",
         title: "Support & Training",
         description:
-          "Maintenance, updates, monitoring, documentation, and hands-on training, including practical AI use at work.",
+          "Maintenance, updates, monitoring, documentation, and hands-on training for the people using the system.",
       },
     ],
   },
@@ -220,7 +220,7 @@ export const services = [
         icon: "Wrench",
         title: "Rescue & Modernization",
         description:
-          "I finish or fix broken projects, speed up slow apps, and rebuild outdated software, including AI-generated apps that stalled.",
+          "Finishing stalled projects, fixing bugs, speeding up slow apps, and rebuilding outdated software.",
       },
       {
         index: "18",
@@ -244,7 +244,7 @@ export const services = [
         icon: "Compass",
         title: "Technical Strategy",
         description:
-          "Project roadmaps, software selection, cost reviews, system audits, and plain-English advice before money gets spent.",
+          "Project roadmaps, software selection, cost reviews, and system audits to plan the right build.",
       },
     ],
   },

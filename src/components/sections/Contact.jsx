@@ -58,6 +58,7 @@ export default function Contact() {
   const [token, setToken] = useState("")
   const [checkFailed, setCheckFailed] = useState(false)
   const [checkScale, setCheckScale] = useState(1)
+  const [showCheck, setShowCheck] = useState(false)
   const checkFrameRef = useRef(null)
   const checkRef = useRef(null)
   const widgetRef = useRef(null)
@@ -80,6 +81,7 @@ export default function Contact() {
           theme: "dark",
           size: "flexible",
           action: "contact",
+          appearance: "interaction-only",
           callback: (value) => {
             setToken(value)
             setCheckFailed(false)
@@ -87,6 +89,8 @@ export default function Contact() {
           "expired-callback": clearToken,
           "timeout-callback": clearToken,
           "error-callback": fail,
+          "before-interactive-callback": () => setShowCheck(true),
+          "after-interactive-callback": () => setShowCheck(false),
         })
       })
       .catch(fail)
@@ -98,6 +102,7 @@ export default function Contact() {
         widgetRef.current = null
       }
       setToken("")
+      setShowCheck(false)
     }
   }, [])
 
@@ -319,7 +324,7 @@ export default function Contact() {
                   {banner}
                 </p>
               ) : null}
-              <div ref={checkFrameRef} className="mb-3 w-full max-w-[300px] [contain:inline-size]">
+              <div ref={checkFrameRef} className={`${showCheck ? "mb-3 " : ""}w-full max-w-[300px] [contain:inline-size]`}>
                 <div
                   ref={checkRef}
                   style={checkScale < 1 ? { width: TURNSTILE_WIDTH, zoom: checkScale } : undefined}
